@@ -1,4 +1,4 @@
-# AESTHETIQ — Facial Aesthetics Platform
+# AURORA — Facial Aesthetics Platform
 
 A complete, production-ready web application for personalized, data-driven, **non-surgical** facial analysis and improvement plans. Built as a functional alternative and enhancement of QOVES.com.
 

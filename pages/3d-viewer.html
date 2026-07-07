@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Viewer — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="padding-top: 32px">
+      <div class="container">
+        <div
+          class="row"
+          style="
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+          "
+        >
+          <div>
+            <div class="eyebrow">Novel feature</div>
+            <h1 class="headline mt-3">Interactive 3D face model</h1>
+            <p class="text-muted">
+              Rotate, zoom, and morph your face between current and optimized
+              states.
+            </p>
+          </div>
+          <div class="row gap-3">
+            <a href="aging.html" class="btn btn-ghost btn-sm"
+              >Aging simulator →</a
+            >
+            <a href="lighting.html" class="btn btn-ghost btn-sm">Lighting →</a>
+          </div>
+        </div>
+
+        <div class="dash-layout">
+          <aside class="dash-sidebar">
+            <div
+              class="text-muted"
+              style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                padding: 0 16px 8px;
+              "
+            >
+              View options
+            </div>
+            <ul class="dash-nav">
+              <li><a href="#" class="active" data-view="face">Full face</a></li>
+              <li><a href="#" data-view="skull">Skeletal overlay</a></li>
+              <li><a href="#" data-view="skin">Skin only</a></li>
+              <li><a href="#" data-view="wireframe">Wireframe</a></li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <div style="padding: 0 16px">
+              <div class="eyebrow mb-2">Adjust regions</div>
+              <div class="stack" id="regionList"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div style="padding: 0 16px">
+              <div class="eyebrow mb-2">Display</div>
+              <label
+                class="row gap-2"
+                style="font-size: 0.85rem; padding: 4px 0; cursor: pointer"
+              >
+                <input type="checkbox" id="showLandmarks" checked /> Landmark
+                dots
+              </label>
+              <label
+                class="row gap-2"
+                style="font-size: 0.85rem; padding: 4px 0; cursor: pointer"
+              >
+                <input type="checkbox" id="showRatios" checked /> Proportion
+                lines
+              </label>
+              <label
+                class="row gap-2"
+                style="font-size: 0.85rem; padding: 4px 0; cursor: pointer"
+              >
+                <input type="checkbox" id="autoRotate" /> Auto-rotate
+              </label>
+            </div>
+          </aside>
+
+          <main>
+            <div class="viewer-container" id="viewer">
+              <canvas class="viewer-canvas" id="threeCanvas"></canvas>
+
+              <div class="viewer-overlay">
+                <span class="badge">Live · 468 landmarks</span>
+                <span class="badge" id="morphBadge">0% optimized</span>
+              </div>
+
+              <div class="viewer-actions">
+                <button class="viewer-btn" id="resetCam" title="Reset camera">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"
+                    />
+                  </svg>
+                </button>
+                <button class="viewer-btn" id="zoomIn" title="Zoom in">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+                  </svg>
+                </button>
+                <button class="viewer-btn" id="zoomOut" title="Zoom out">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="M21 21l-4.35-4.35M8 11h6" />
+                  </svg>
+                </button>
+                <button class="viewer-btn" id="snapShot" title="Snapshot">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                    />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="viewer-controls">
+                <span style="font-size: 0.85rem; color: var(--color-text-muted)"
+                  >Today</span
+                >
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="0"
+                  class="viewer-slider"
+                  id="morphSlider"
+                />
+                <span
+                  style="
+                    font-size: 0.85rem;
+                    color: var(--color-accent);
+                    font-weight: 500;
+                  "
+                  >Week 8</span
+                >
+              </div>
+            </div>
+
+            <!-- Below viewer -->
+            <div class="grid grid-3 mt-5">
+              <div class="card">
+                <div class="eyebrow mb-2">Current state</div>
+                <h3 style="font-family: var(--font-display); font-size: 2rem">
+                  74<span
+                    style="color: var(--color-text-muted); font-size: 1rem"
+                    >/100</span
+                  >
+                </h3>
+                <div class="text-muted" style="font-size: 0.85rem">
+                  Baseline analysis
+                </div>
+              </div>
+              <div class="card">
+                <div class="eyebrow mb-2">Slider position</div>
+                <h3 style="font-family: var(--font-display); font-size: 2rem">
+                  <span id="sliderVal">0</span>%
+                </h3>
+                <div class="text-muted" style="font-size: 0.85rem">
+                  Morph intensity
+                </div>
+              </div>
+              <div class="card">
+                <div class="eyebrow mb-2">Predicted score</div>
+                <h3
+                  style="
+                    font-family: var(--font-display);
+                    font-size: 2rem;
+                    color: var(--color-success);
+                  "
+                  id="predictedScore"
+                >
+                  74
+                </h3>
+                <div class="text-muted" style="font-size: 0.85rem">
+                  At full optimization: ~<strong>86</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- How to use -->
+            <div class="card mt-5">
+              <h3 style="margin-bottom: 16px">How to use</h3>
+              <div class="grid grid-3 gap-4" style="font-size: 0.9rem">
+                <div>
+                  <div class="row gap-2 mb-2">
+                    <span style="color: var(--color-accent)">🖱</span>
+                    <strong>Drag</strong>
+                  </div>
+                  <p class="text-muted">
+                    Click and drag to rotate the face in 3D space.
+                  </p>
+                </div>
+                <div>
+                  <div class="row gap-2 mb-2">
+                    <span style="color: var(--color-accent)">⚙</span>
+                    <strong>Scroll</strong>
+                  </div>
+                  <p class="text-muted">
+                    Mouse wheel to zoom in on specific features.
+                  </p>
+                </div>
+                <div>
+                  <div class="row gap-2 mb-2">
+                    <span style="color: var(--color-accent)">⇆</span>
+                    <strong>Slider</strong>
+                  </div>
+                  <p class="text-muted">
+                    Morph between current and optimized states in real time.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script type="module">
+      import * as THREE from "three";
+
+      // ---- Build a parametric face mesh ------------------------------------
+      // We construct a face-like mesh using a sphere deformed via sinusoidal
+      // functions, with separate vertex groups that can be morphed individually.
+
+      const canvas = document.getElementById("threeCanvas");
+      const container = document.getElementById("viewer");
+
+      const scene = new THREE.Scene();
+      scene.background = null;
+
+      const camera = new THREE.PerspectiveCamera(
+        35,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+      );
+      camera.position.set(0, 0.3, 6);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+      });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      // Lights
+      const ambient = new THREE.AmbientLight(0xffffff, 0.4);
+      scene.add(ambient);
+      const keyLight = new THREE.DirectionalLight(0xfff0d8, 1.4);
+      keyLight.position.set(3, 4, 5);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0xa8c0e8, 0.6);
+      fillLight.position.set(-3, 1, 3);
+      scene.add(fillLight);
+      const rimLight = new THREE.DirectionalLight(0xc8a27a, 0.8);
+      rimLight.position.set(0, 0, -4);
+      scene.add(rimLight);
+
+      // ---- Face geometry (parametric) --------------------------------------
+      function buildFaceGeometry(morphAmount = 0) {
+        const geo = new THREE.SphereGeometry(1.5, 128, 128);
+
+        const pos = geo.attributes.position;
+        const colors = new Float32Array(pos.count * 3);
+        const skin = new THREE.Color(0xd4a583);
+        const optimizedSkin = new THREE.Color(0xe8c4a3);
+
+        // Define vertex groups by spatial region
+        function region(x, y, z) {
+          // returns { jaw, cheek, brow, nose, chin, lip, eye }
+          const r = Math.sqrt(x * x + z * z);
+          return {
+            jaw:
+              Math.max(0, 1 - Math.abs(y + 0.4) * 4) *
+              Math.max(0, (r - 0.8) / 0.4),
+            cheek:
+              Math.max(0, 1 - Math.abs(y) * 3) *
+              Math.max(0, 1 - Math.abs(x + 0.5)) *
+              1.5,
+            brow:
+              Math.max(0, 1 - Math.abs(y - 0.85) * 5) *
+              (Math.abs(x) < 0.9 ? 1 : 0),
+            nose:
+              Math.max(0, 1 - Math.abs(z) * 1.5) *
+              Math.max(0, 1 - Math.abs(x) * 2) *
+              Math.max(0, (y + 0.4) * 4) *
+              Math.max(0, (0.5 - y) * 4),
+            chin: Math.max(0, 1 - Math.abs(y + 0.95) * 5),
+            lip:
+              Math.max(0, 1 - Math.abs(y + 0.55) * 6) *
+              Math.max(0, 1 - Math.abs(x) * 2.5),
+            eye:
+              Math.max(0, 1 - Math.abs(y - 0.55) * 8) *
+              (Math.abs(x) > 0.2 && Math.abs(x) < 0.7 ? 1 : 0),
+          };
+        }
+
+        for (let i = 0; i < pos.count; i++) {
+          let x = pos.getX(i),
+            y = pos.getY(i),
+            z = pos.getZ(i);
+          // Normalize
+          x /= 1.5;
+          y /= 1.5;
+          z /= 1.5;
+
+          const reg = region(x, y, z);
+
+          // Apply morph per region
+          const jawTaper = reg.jaw * 0.18 * morphAmount;
+          const cheekLift = reg.cheek * 0.22 * morphAmount;
+          const browLift = reg.brow * 0.12 * morphAmount;
+          const noseShrink = reg.nose * 0.1 * morphAmount;
+          const chinProj = reg.chin * 0.2 * morphAmount;
+          const lipFull = reg.lip * 0.14 * morphAmount;
+          const eyeOpen = reg.eye * 0.1 * morphAmount;
+
+          // Apply transformations
+          let nx = x,
+            ny = y,
+            nz = z;
+          // Jaw taper (sharper)
+          if (y < -0.4) nx *= 1 + jawTaper;
+          // Cheek lift (positive y bias)
+          ny += cheekLift * 0.6;
+          nz += cheekLift * 0.5;
+          // Brow lift
+          ny += browLift;
+          // Nose refinement (slightly narrower)
+          nx *= 1 - noseShrink;
+          nz *= 1 - noseShrink * 0.5;
+          // Chin projection
+          nz += chinProj;
+          // Lip fullness
+          nz += lipFull * (1 - Math.abs(x) * 2);
+          // Eye opening
+          nz += eyeOpen;
+
+          // General face flattening (face shape)
+          const faceFlatten = 0.2 + morphAmount * 0.1;
+          nz *= faceFlatten;
+
+          pos.setXYZ(i, nx * 1.5, ny * 1.5, nz * 1.5);
+
+          // Color
+          const c = skin.clone().lerp(optimizedSkin, morphAmount * 0.5);
+          colors[i * 3] = c.r;
+          colors[i * 3 + 1] = c.g;
+          colors[i * 3 + 2] = c.b;
+        }
+        geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      const faceMat = new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.55,
+        metalness: 0.05,
+      });
+
+      let currentMorph = 0;
+      let faceMesh = new THREE.Mesh(buildFaceGeometry(0), faceMat);
+      scene.add(faceMesh);
+
+      // Skull overlay (slightly larger, semi-transparent)
+      let skullMesh = null;
+      function rebuildSkull() {
+        if (skullMesh) scene.remove(skullMesh);
+        const g = buildFaceGeometry(1.2);
+        skullMesh = new THREE.Mesh(
+          g,
+          new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            transparent: true,
+            opacity: 0.0,
+            wireframe: true,
+            roughness: 0.4,
+          })
+        );
+        skullMesh.scale.set(1.04, 1.04, 1.04);
+        scene.add(skullMesh);
+      }
+      rebuildSkull();
+
+      // Landmark dots
+      const landmarks = [];
+      const landmarkGroup = new THREE.Group();
+      for (let i = 0; i < 60; i++) {
+        const phi = Math.acos(-1 + (2 * i) / 60);
+        const theta = Math.sqrt(60 * Math.PI) * phi;
+        const r = 1.55;
+        const x = r * Math.cos(theta) * Math.sin(phi);
+        const y = r * Math.sin(theta) * Math.sin(phi);
+        const z = r * 0.7 * Math.cos(phi);
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.018, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xc8a27a })
+        );
+        dot.position.set(x, y, z);
+        landmarks.push({ mesh: dot, base: dot.position.clone(), idx: i });
+        landmarkGroup.add(dot);
+      }
+      scene.add(landmarkGroup);
+
+      // Proportion lines (thirds + fifths)
+      const linesGroup = new THREE.Group();
+      function addLine(x1, y1, z1, x2, y2, z2, color = 0x7a8fb8) {
+        const points = [
+          new THREE.Vector3(x1, y1, z1),
+          new THREE.Vector3(x2, y2, z2),
+        ];
+        const geo = new THREE.BufferGeometry().setFromPoints(points);
+        const line = new THREE.Line(
+          geo,
+          new THREE.LineBasicMaterial({
+            color,
+            transparent: true,
+            opacity: 0.35,
+          })
+        );
+        linesGroup.add(line);
+      }
+      const yTop = 1.7,
+        yMid = 0,
+        yBot = -1.6,
+        yMidL = 0.55;
+      addLine(-1.7, yTop, 0, 1.7, yTop, 0);
+      addLine(-1.7, yMidL, 0, 1.7, yMidL, 0);
+      addLine(-1.7, yBot, 0, 1.7, yBot, 0);
+      addLine(-1.7, 0, 0, 1.7, 0, 0, 0xc8a27a);
+      addLine(0, -1.8, 0, 0, 1.8, 0, 0x7a8fb8);
+      scene.add(linesGroup);
+
+      // ---- Orbit controls (simple manual) ----------------------------------
+      let isDragging = false,
+        prevX = 0,
+        prevY = 0;
+      let rotY = 0,
+        rotX = 0;
+      let autoRotate = false;
+
+      canvas.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+      window.addEventListener("mouseup", () => (isDragging = false));
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        rotY += (e.clientX - prevX) * 0.01;
+        rotX += (e.clientY - prevY) * 0.01;
+        rotX = Math.max(-1, Math.min(1, rotX));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      canvas.addEventListener(
+        "wheel",
+        (e) => {
+          e.preventDefault();
+          camera.position.z = Math.max(
+            3,
+            Math.min(10, camera.position.z + e.deltaY * 0.005)
+          );
+        },
+        { passive: false }
+      );
+
+      // Touch support
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          prevX = e.touches[0].clientX;
+          prevY = e.touches[0].clientY;
+        }
+      });
+      canvas.addEventListener("touchmove", (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        rotY += (e.touches[0].clientX - prevX) * 0.01;
+        rotX += (e.touches[0].clientY - prevY) * 0.01;
+        rotX = Math.max(-1, Math.min(1, rotX));
+        prevX = e.touches[0].clientX;
+        prevY = e.touches[0].clientY;
+      });
+      canvas.addEventListener("touchend", () => (isDragging = false));
+
+      // ---- Slider morph ----------------------------------------------------
+      const slider = document.getElementById("morphSlider");
+      const morphBadge = document.getElementById("morphBadge");
+      const sliderVal = document.getElementById("sliderVal");
+      const predictedScore = document.getElementById("predictedScore");
+
+      slider.addEventListener("input", (e) => {
+        const v = parseInt(e.target.value);
+        applyMorph(v / 100);
+      });
+
+      function applyMorph(t) {
+        if (Math.abs(t - currentMorph) < 0.01) return;
+        currentMorph = t;
+        const newGeo = buildFaceGeometry(t);
+        faceMesh.geometry.dispose();
+        faceMesh.geometry = newGeo;
+        morphBadge.textContent = Math.round(t * 100) + "% optimized";
+        sliderVal.textContent = Math.round(t * 100);
+        predictedScore.textContent = Math.round(74 + 12 * t);
+      }
+
+      // ---- UI controls -----------------------------------------------------
+      document.getElementById("resetCam").onclick = () => {
+        camera.position.set(0, 0.3, 6);
+        rotX = 0;
+        rotY = 0;
+      };
+      document.getElementById("zoomIn").onclick = () => {
+        camera.position.z = Math.max(3, camera.position.z - 0.5);
+      };
+      document.getElementById("zoomOut").onclick = () => {
+        camera.position.z = Math.min(10, camera.position.z + 0.5);
+      };
+      document.getElementById("snapShot").onclick = () => {
+        const dataURL = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = dataURL;
+        a.download = "aesthetiq-3d-snapshot.png";
+        a.click();
+      };
+
+      document.querySelectorAll("[data-view]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          document
+            .querySelectorAll("[data-view]")
+            .forEach((x) => x.classList.remove("active"));
+          el.classList.add("active");
+          const view = el.dataset.view;
+          if (view === "skull") {
+            skullMesh.material.opacity = 0.18;
+            faceMesh.material.opacity = 0.5;
+            faceMesh.material.transparent = true;
+          } else if (view === "wireframe") {
+            faceMesh.material.wireframe = true;
+            skullMesh.material.opacity = 0;
+          } else if (view === "skin") {
+            faceMesh.material.wireframe = false;
+            faceMesh.material.transparent = false;
+            faceMesh.material.opacity = 1;
+            skullMesh.material.opacity = 0;
+          } else {
+            faceMesh.material.wireframe = false;
+            faceMesh.material.transparent = false;
+            faceMesh.material.opacity = 1;
+            skullMesh.material.opacity = 0;
+          }
+        });
+      });
+
+      document
+        .getElementById("showLandmarks")
+        .addEventListener("change", (e) => {
+          landmarkGroup.visible = e.target.checked;
+        });
+      document.getElementById("showRatios").addEventListener("change", (e) => {
+        linesGroup.visible = e.target.checked;
+      });
+      document.getElementById("autoRotate").addEventListener("change", (e) => {
+        autoRotate = e.target.checked;
+      });
+
+      // Region list
+      const regionList = document.getElementById("regionList");
+      const regions = [
+        { name: "Jaw & chin", icon: "😐" },
+        { name: "Cheekbones", icon: "😊" },
+        { name: "Brow line", icon: "🤨" },
+        { name: "Nose", icon: "👃" },
+        { name: "Lips", icon: "👄" },
+        { name: "Eye aperture", icon: "👁" },
+      ];
+      regions.forEach((r) => {
+        const row = document.createElement("label");
+        row.className = "row gap-2";
+        row.style.cssText = "padding:6px 0;font-size:0.85rem;cursor:pointer";
+        row.innerHTML = `<span>${r.icon}</span> ${r.name}`;
+        regionList.appendChild(row);
+      });
+
+      // ---- Animation loop --------------------------------------------------
+      function animate(t) {
+        requestAnimationFrame(animate);
+        if (autoRotate && !isDragging) rotY += 0.005;
+        scene.rotation.y = rotY;
+        scene.rotation.x = rotX;
+        // Gentle landmark bobbing
+        landmarks.forEach((l, i) => {
+          l.mesh.position.y = l.base.y + Math.sin(t * 0.001 + i) * 0.005;
+        });
+        renderer.render(scene, camera);
+      }
+      animate(0);
+
+      // ---- Resize ----------------------------------------------------------
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    </script>
+  </body>
+</html>

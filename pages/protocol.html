@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Protocol — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="padding-top: 32px">
+      <div class="container">
+        <div
+          class="row"
+          style="
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 8px;
+          "
+        >
+          <div>
+            <div class="eyebrow">Your transformation plan</div>
+            <h1 class="headline mt-3">12-week protocol</h1>
+            <p class="text-muted">
+              A sequenced, evidence-based plan built from your biometric
+              profile. Tap each step to expand the science and instructions.
+            </p>
+          </div>
+          <div class="row gap-3">
+            <div style="text-align: right">
+              <div class="text-muted" style="font-size: 0.85rem">Progress</div>
+              <div
+                style="
+                  font-family: var(--font-display);
+                  font-size: 2rem;
+                  color: var(--color-accent);
+                "
+                id="progressNum"
+              >
+                0%
+              </div>
+            </div>
+            <a href="3d-viewer.html" class="btn btn-ghost btn-sm"
+              >See future you →</a
+            >
+          </div>
+        </div>
+
+        <div class="dash-layout">
+          <aside class="dash-sidebar">
+            <div
+              class="text-muted"
+              style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                padding: 0 16px 8px;
+              "
+            >
+              Phases
+            </div>
+            <ul class="dash-nav" id="phaseNav"></ul>
+
+            <div class="divider"></div>
+
+            <div style="padding: 0 16px">
+              <div class="eyebrow mb-2">Filters</div>
+              <label
+                class="row gap-2"
+                style="font-size: 0.85rem; padding: 4px 0; cursor: pointer"
+              >
+                <input type="checkbox" data-filter="non-surgical" checked />
+                Non-surgical
+              </label>
+              <label
+                class="row gap-2"
+                style="font-size: 0.85rem; padding: 4px 0; cursor: pointer"
+              >
+                <input type="checkbox" data-filter="skincare" checked />
+                Skincare
+              </label>
+              <label
+                class="row gap-2"
+                style="font-size: 0.85rem; padding: 4px 0; cursor: pointer"
+              >
+                <input type="checkbox" data-filter="lifestyle" checked />
+                Lifestyle
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div style="padding: 0 16px">
+              <div class="eyebrow mb-2">Expected gains</div>
+              <div class="stack" style="font-size: 0.85rem">
+                <div class="row" style="justify-content: space-between">
+                  <span class="text-muted">Skin clarity</span
+                  ><strong style="color: var(--color-success)">+22%</strong>
+                </div>
+                <div class="row" style="justify-content: space-between">
+                  <span class="text-muted">Jaw definition</span
+                  ><strong style="color: var(--color-success)">+18%</strong>
+                </div>
+                <div class="row" style="justify-content: space-between">
+                  <span class="text-muted">Symmetry</span
+                  ><strong style="color: var(--color-success)">+6%</strong>
+                </div>
+                <div class="row" style="justify-content: space-between">
+                  <span class="text-muted">Overall score</span
+                  ><strong style="color: var(--color-success)">+12 pts</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <main id="protocolMain"></main>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+      const a = AURORA.ensureAnalysis();
+      let progress = AURORA.store.get("protocol-progress", {});
+
+      // Group actions by phase
+      const actions = AURORA.protocolLibrary;
+      const phases = {};
+      actions.forEach((act, idx) => {
+        if (!phases[act.week]) phases[act.week] = [];
+        phases[act.week].push({ ...act, idx });
+      });
+
+      // Build phase nav
+      const phaseNav = document.getElementById("phaseNav");
+      Object.keys(phases).forEach((week, i) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="#phase-${i}" class="${
+          i === 0 ? "active" : ""
+        }">${week}</a>`;
+        li.querySelector("a").addEventListener("click", (e) => {
+          e.preventDefault();
+          document
+            .querySelectorAll("#phaseNav a")
+            .forEach((x) => x.classList.remove("active"));
+          li.querySelector("a").classList.add("active");
+          document
+            .getElementById(`phase-${i}`)
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        phaseNav.appendChild(li);
+      });
+
+      // Render protocol
+      const main = document.getElementById("protocolMain");
+      Object.entries(phases).forEach(([week, items], i) => {
+        const sec = document.createElement("section");
+        sec.id = `phase-${i}`;
+        sec.style.padding = "0 0 32px";
+
+        sec.innerHTML = `
+    <div class="protocol-section">
+      <div class="protocol-header">
+        <div>
+          <div class="eyebrow">${week}</div>
+          <h2 style="margin-top:4px">${weekTitle(week)}</h2>
+        </div>
+        <span class="protocol-week">${items.length} steps</span>
+      </div>
+      <div class="stack"></div>
+    </div>
+  `;
+
+        const stack = sec.querySelector(".stack");
+        items.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "protocol-item";
+          div.dataset.method = item.method;
+          div.dataset.idx = item.idx;
+          const checked = progress[item.idx];
+          if (checked) div.classList.add("completed");
+
+          div.innerHTML = `
+      <div class="protocol-check ${
+        checked ? "checked" : ""
+      }" onclick="toggleStep(this, ${item.idx})">
+        ${checked ? "✓" : ""}
+      </div>
+      <div>
+        <div class="protocol-name" style="font-weight:500">${item.title}</div>
+        <div class="text-muted mt-2" style="font-size:0.85rem">${
+          item.science
+        }</div>
+        <details class="mt-3">
+          <summary style="cursor:pointer;font-size:0.85rem;color:var(--color-accent)">View 3 steps</summary>
+          <ol class="mt-3" style="padding-left:20px;color:var(--color-text-muted);font-size:0.9rem;line-height:1.7">
+            ${item.steps.map((s) => `<li>${s}</li>`).join("")}
+          </ol>
+        </details>
+      </div>
+      <span class="protocol-tag tag-${item.method}">${item.method}</span>
+    `;
+          stack.appendChild(div);
+        });
+
+        main.appendChild(sec);
+      });
+
+      function weekTitle(week) {
+        const map = {
+          "Week 1-2": "Foundation & barrier reset",
+          "Week 2-4": "Midface & eye activation",
+          "Week 4-6": "Contour & structure refinement",
+          "Week 1-4": "Skin barrier & clarity",
+          "Week 2-8": "Posture & volume work",
+          "Week 4-12": "Long-term jaw & chin optimization",
+          "Week 2-6": "Hairline & framing",
+        };
+        return map[week] || "Optimization phase";
+      }
+
+      function toggleStep(el, idx) {
+        el.classList.toggle("checked");
+        const checked = el.classList.contains("checked");
+        el.textContent = checked ? "✓" : "";
+        el.closest(".protocol-item").classList.toggle("completed", checked);
+        if (checked) progress[idx] = true;
+        else delete progress[idx];
+        AURORA.store.set("protocol-progress", progress);
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const total = actions.length;
+        const done = Object.keys(progress).length;
+        const pct = Math.round((done / total) * 100);
+        document.getElementById("progressNum").textContent = pct + "%";
+      }
+
+      // Filters
+      document.querySelectorAll("[data-filter]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const active = Array.from(
+            document.querySelectorAll("[data-filter]:checked")
+          ).map((c) => c.dataset.filter);
+          document.querySelectorAll(".protocol-item").forEach((item) => {
+            item.style.display = active.includes(item.dataset.method)
+              ? ""
+              : "none";
+          });
+        });
+      });
+
+      updateProgress();
+    </script>
+  </body>
+</html>

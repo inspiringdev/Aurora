@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aging Simulator — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="padding-top: 32px">
+      <div class="container">
+        <div
+          class="row"
+          style="
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 8px;
+          "
+        >
+          <div>
+            <div class="eyebrow">Novel feature</div>
+            <h1 class="headline mt-3">Aging simulator</h1>
+            <p class="text-muted">
+              Compare how lifestyle choices reshape the way you age — over 5,
+              10, or 20 years.
+            </p>
+          </div>
+          <div class="row gap-3">
+            <a href="3d-viewer.html" class="btn btn-ghost btn-sm"
+              >3D viewer →</a
+            >
+            <a href="lighting.html" class="btn btn-ghost btn-sm">Lighting →</a>
+          </div>
+        </div>
+
+        <div class="dash-layout">
+          <aside class="dash-sidebar">
+            <div
+              class="text-muted"
+              style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                padding: 0 16px 8px;
+              "
+            >
+              Lifestyle inputs
+            </div>
+            <div style="padding: 0 16px" class="stack">
+              <div>
+                <label class="form-label" style="font-size: 0.8rem"
+                  >Sun exposure (avg hrs/day)</label
+                >
+                <input
+                  type="range"
+                  id="sunInput"
+                  min="0"
+                  max="6"
+                  step="0.5"
+                  value="2"
+                  style="width: 100%"
+                  oninput="updateSim()"
+                />
+                <div
+                  class="row"
+                  style="
+                    justify-content: space-between;
+                    font-size: 0.75rem;
+                    color: var(--color-text-dim);
+                  "
+                >
+                  <span>None</span><span id="sunVal">2h</span><span>6h+</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-size: 0.8rem"
+                  >Sleep quality</label
+                >
+                <input
+                  type="range"
+                  id="sleepInput"
+                  min="0"
+                  max="10"
+                  step="1"
+                  value="6"
+                  style="width: 100%"
+                  oninput="updateSim()"
+                />
+                <div
+                  class="row"
+                  style="
+                    justify-content: space-between;
+                    font-size: 0.75rem;
+                    color: var(--color-text-dim);
+                  "
+                >
+                  <span>Poor</span><span id="sleepVal">6</span
+                  ><span>Optimal</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-size: 0.8rem"
+                  >Stress level</label
+                >
+                <input
+                  type="range"
+                  id="stressInput"
+                  min="0"
+                  max="10"
+                  step="1"
+                  value="5"
+                  style="width: 100%"
+                  oninput="updateSim()"
+                />
+                <div
+                  class="row"
+                  style="
+                    justify-content: space-between;
+                    font-size: 0.75rem;
+                    color: var(--color-text-dim);
+                  "
+                >
+                  <span>Calm</span><span id="stressVal">5</span
+                  ><span>High</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-size: 0.8rem"
+                  >Diet quality</label
+                >
+                <input
+                  type="range"
+                  id="dietInput"
+                  min="0"
+                  max="10"
+                  step="1"
+                  value="6"
+                  style="width: 100%"
+                  oninput="updateSim()"
+                />
+                <div
+                  class="row"
+                  style="
+                    justify-content: space-between;
+                    font-size: 0.75rem;
+                    color: var(--color-text-dim);
+                  "
+                >
+                  <span>Poor</span><span id="dietVal">6</span
+                  ><span>Excellent</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-size: 0.8rem"
+                  >Skincare routine</label
+                >
+                <input
+                  type="range"
+                  id="skincareInput"
+                  min="0"
+                  max="10"
+                  step="1"
+                  value="5"
+                  style="width: 100%"
+                  oninput="updateSim()"
+                />
+                <div
+                  class="row"
+                  style="
+                    justify-content: space-between;
+                    font-size: 0.75rem;
+                    color: var(--color-text-dim);
+                  "
+                >
+                  <span>None</span><span id="skincareVal">5</span
+                  ><span>10-step</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-size: 0.8rem"
+                  >Smoking</label
+                >
+                <select
+                  id="smokingInput"
+                  onchange="updateSim()"
+                  style="
+                    width: 100%;
+                    background: rgba(20, 16, 10, 0.04);
+                    border: 1px solid var(--color-border-strong);
+                    border-radius: 6px;
+                    padding: 8px;
+                    color: inherit;
+                  "
+                >
+                  <option value="0">None</option>
+                  <option value="0.5">Occasional</option>
+                  <option value="1.5">Social</option>
+                  <option value="3">Regular</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="form-label" style="font-size: 0.8rem"
+                  >Alcohol (drinks/week)</label
+                >
+                <input
+                  type="range"
+                  id="alcoholInput"
+                  min="0"
+                  max="20"
+                  step="1"
+                  value="3"
+                  style="width: 100%"
+                  oninput="updateSim()"
+                />
+                <div
+                  class="row"
+                  style="
+                    justify-content: space-between;
+                    font-size: 0.75rem;
+                    color: var(--color-text-dim);
+                  "
+                >
+                  <span>0</span><span id="alcoholVal">3</span><span>20+</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div style="padding: 0 16px">
+              <div class="eyebrow mb-2">Path score</div>
+              <div
+                style="font-family: var(--font-display); font-size: 2.4rem"
+                id="pathScore"
+              >
+                --
+              </div>
+              <div class="text-muted" style="font-size: 0.8rem">
+                Aging velocity index
+              </div>
+              <div class="mt-3" id="pathLabel"></div>
+            </div>
+          </aside>
+
+          <main>
+            <!-- Timeline -->
+            <div class="card mb-5">
+              <div
+                class="row"
+                style="justify-content: space-between; margin-bottom: 24px"
+              >
+                <div>
+                  <div class="eyebrow">Projection</div>
+                  <h3 style="margin-top: 4px">
+                    Face at age <span id="ageDisplay">--</span>
+                  </h3>
+                </div>
+                <div class="row gap-3">
+                  <span class="badge" id="deltaBadge">--</span>
+                </div>
+              </div>
+
+              <div class="age-timeline">
+                <div class="age-step active" data-year="0">
+                  <div class="age-step-circle">28</div>
+                  <div class="age-step-label">Now</div>
+                </div>
+                <div class="age-step" data-year="5">
+                  <div class="age-step-circle">33</div>
+                  <div class="age-step-label">+5 yr</div>
+                </div>
+                <div class="age-step" data-year="10">
+                  <div class="age-step-circle">38</div>
+                  <div class="age-step-label">+10 yr</div>
+                </div>
+                <div class="age-step" data-year="15">
+                  <div class="age-step-circle">43</div>
+                  <div class="age-step-label">+15 yr</div>
+                </div>
+                <div class="age-step" data-year="20">
+                  <div class="age-step-circle">48</div>
+                  <div class="age-step-label">+20 yr</div>
+                </div>
+              </div>
+
+              <!-- Comparison: two paths -->
+              <div class="compare-images mt-5">
+                <div class="img-card" id="pathOptimized">
+                  <div
+                    class="img-card-label"
+                    style="background: var(--grad-cta); color: #1a1410"
+                  >
+                    Optimized path
+                  </div>
+                  <div class="text-center p-4">
+                    <div style="font-size: 4rem" id="optimizedFace">👤</div>
+                    <div
+                      class="text-muted"
+                      style="font-size: 0.85rem; margin-top: 8px"
+                    >
+                      Best-case lifestyle
+                    </div>
+                    <div
+                      class="mt-3"
+                      style="
+                        font-family: var(--font-display);
+                        font-size: 2rem;
+                        color: var(--color-success);
+                      "
+                      id="optimizedScore"
+                    >
+                      --
+                    </div>
+                  </div>
+                </div>
+                <div class="img-card" id="pathCurrent">
+                  <div
+                    class="img-card-label"
+                    style="background: var(--grad-cta); color: #1a1410"
+                  >
+                    Your current path
+                  </div>
+                  <div class="text-center p-4">
+                    <div style="font-size: 4rem" id="currentFace">👤</div>
+                    <div
+                      class="text-muted"
+                      style="font-size: 0.85rem; margin-top: 8px"
+                    >
+                      Based on your inputs
+                    </div>
+                    <div
+                      class="mt-3"
+                      style="
+                        font-family: var(--font-display);
+                        font-size: 2rem;
+                        color: var(--color-warning);
+                      "
+                      id="currentScore"
+                    >
+                      --
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparison details -->
+            <div class="grid grid-2 mb-5">
+              <div class="card">
+                <h4 style="color: var(--color-success); margin-bottom: 16px">
+                  Optimized path (20 yrs)
+                </h4>
+                <ul class="stack" style="list-style: none; font-size: 0.9rem">
+                  <li class="row gap-2">
+                    <span style="color: var(--color-success)">✓</span
+                    ><span class="text-muted">Skin elasticity:</span
+                    ><strong>87%</strong>
+                  </li>
+                  <li class="row gap-2">
+                    <span style="color: var(--color-success)">✓</span
+                    ><span class="text-muted">Pigmentation evenness:</span
+                    ><strong>92%</strong>
+                  </li>
+                  <li class="row gap-2">
+                    <span style="color: var(--color-success)">✓</span
+                    ><span class="text-muted">Volume retention:</span
+                    ><strong>89%</strong>
+                  </li>
+                  <li class="row gap-2">
+                    <span style="color: var(--color-success)">✓</span
+                    ><span class="text-muted">Crow's feet depth:</span
+                    ><strong>Low</strong>
+                  </li>
+                  <li class="row gap-2">
+                    <span style="color: var(--color-success)">✓</span
+                    ><span class="text-muted">Perceived age:</span
+                    ><strong>+8 yrs</strong>
+                  </li>
+                </ul>
+              </div>
+              <div class="card">
+                <h4 style="color: var(--color-warning); margin-bottom: 16px">
+                  Your current path (20 yrs)
+                </h4>
+                <ul class="stack" style="list-style: none; font-size: 0.9rem">
+                  <li class="row gap-2">
+                    <span style="color: var(--color-warning)">⚠</span
+                    ><span class="text-muted">Skin elasticity:</span
+                    ><strong id="currentElast">--</strong>
+                  </li>
+                  <li class="row gap-2">
+                    <span style="color: var(--color-warning)">⚠</span
+                    ><span class="text-muted">Pigmentation evenness:</span
+                    ><strong id="currentPigm">--</strong>
+                  </li>
+                  <li class="row gap-2">
+                    <span style="color: var(--color-warning)">⚠</span
+                    ><span class="text-muted">Volume retention:</span
+                    ><strong id="currentVol">--</strong>
+                  </li>
+                  <li class="row gap-2">
+                    <span style="color: var(--color-warning)">⚠</span
+                    ><span class="text-muted">Crow's feet depth:</span
+                    ><strong id="currentCrows">--</strong>
+                  </li>
+                  <li class="row gap-2">
+                    <span style="color: var(--color-warning)">⚠</span
+                    ><span class="text-muted">Perceived age:</span
+                    ><strong id="currentPercAge">--</strong>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Risk factors -->
+            <div class="card">
+              <h3 style="margin-bottom: 16px">Risk factor breakdown</h3>
+              <div class="stack" id="riskList"></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+      let activeYear = 0;
+      let lifestyle = {};
+
+      function updateSim() {
+        const sun = parseFloat(document.getElementById("sunInput").value);
+        const sleep = parseInt(document.getElementById("sleepInput").value);
+        const stress = parseInt(document.getElementById("stressInput").value);
+        const diet = parseInt(document.getElementById("dietInput").value);
+        const skincare = parseInt(
+          document.getElementById("skincareInput").value
+        );
+        const smoking = parseFloat(
+          document.getElementById("smokingInput").value
+        );
+        const alcohol = parseInt(document.getElementById("alcoholInput").value);
+
+        document.getElementById("sunVal").textContent = sun + "h";
+        document.getElementById("sleepVal").textContent = sleep;
+        document.getElementById("stressVal").textContent = stress;
+        document.getElementById("dietVal").textContent = diet;
+        document.getElementById("skincareVal").textContent = skincare;
+        document.getElementById("alcoholVal").textContent = alcohol;
+
+        lifestyle = { sun, sleep, stress, diet, skincare, smoking, alcohol };
+
+        // Aging velocity index: lower is better. Range 30-100.
+        let velocity = 50;
+        velocity += (sun - 1) * 4; // sun penalty
+        velocity -= (sleep - 5) * 1.8; // sleep bonus
+        velocity += (stress - 5) * 1.5; // stress penalty
+        velocity -= (diet - 5) * 1.8; // diet bonus
+        velocity -= (skincare - 5) * 2.2; // skincare bonus
+        velocity += smoking * 3.5; // smoking penalty
+        velocity += (alcohol - 3) * 0.6; // alcohol penalty
+        velocity = Math.max(30, Math.min(100, velocity));
+
+        const pathScore = Math.round(velocity);
+        document.getElementById("pathScore").textContent = pathScore;
+
+        let pathLabel = "";
+        if (pathScore < 50)
+          pathLabel =
+            '<span class="badge badge-success">Slow aging · Excellent</span>';
+        else if (pathScore < 65)
+          pathLabel = '<span class="badge badge-success">Average aging</span>';
+        else if (pathScore < 80)
+          pathLabel = '<span class="badge badge-warn">Accelerated aging</span>';
+        else pathLabel = '<span class="badge badge-danger">Rapid aging</span>';
+        document.getElementById("pathLabel").innerHTML = pathLabel;
+
+        // Render predictions
+        const years = activeYear;
+        const baseAge = 28;
+        document.getElementById("ageDisplay").textContent = baseAge + years;
+
+        const optimizedAge = baseAge + years + Math.round(years * 0.4);
+        const optimizedScore = Math.max(50, 90 - years * 0.5);
+        const yourAge =
+          baseAge + years + Math.round(years * 0.4 * (pathScore / 50));
+        const yourScore = Math.max(40, optimizedScore - (pathScore - 50) * 0.6);
+
+        document.getElementById("optimizedScore").textContent =
+          Math.round(optimizedScore);
+        document.getElementById("currentScore").textContent =
+          Math.round(yourScore);
+
+        // Faces: emoji visual representation
+        const optimizedEmoji =
+          optimizedAge < 35 ? "😊" : optimizedAge < 45 ? "🙂" : "😐";
+        const yourEmoji = yourAge < 35 ? "🙂" : yourAge < 45 ? "😟" : "😩";
+        document.getElementById("optimizedFace").textContent = optimizedEmoji;
+        document.getElementById("currentFace").textContent = yourEmoji;
+
+        // Risk factors breakdown
+        const factors = [
+          {
+            name: "Sun exposure",
+            val: sun,
+            weight: 4,
+            max: 6,
+            label:
+              sun < 1
+                ? "Excellent"
+                : sun < 2
+                ? "Good"
+                : sun < 4
+                ? "Moderate"
+                : "High risk",
+            color:
+              sun < 1
+                ? "badge-success"
+                : sun < 4
+                ? "badge-warn"
+                : "badge-danger",
+          },
+          {
+            name: "Sleep quality",
+            val: sleep,
+            weight: 1.8,
+            max: 10,
+            label: sleep >= 8 ? "Excellent" : sleep >= 6 ? "Good" : "Poor",
+            color:
+              sleep >= 8
+                ? "badge-success"
+                : sleep >= 6
+                ? "badge-warn"
+                : "badge-danger",
+          },
+          {
+            name: "Stress level",
+            val: 10 - stress,
+            weight: 1.5,
+            max: 10,
+            label: stress < 4 ? "Low" : stress < 7 ? "Moderate" : "High",
+            color:
+              stress < 4
+                ? "badge-success"
+                : stress < 7
+                ? "badge-warn"
+                : "badge-danger",
+          },
+          {
+            name: "Diet quality",
+            val: diet,
+            weight: 1.8,
+            max: 10,
+            label: diet >= 8 ? "Excellent" : diet >= 6 ? "Good" : "Poor",
+            color:
+              diet >= 8
+                ? "badge-success"
+                : diet >= 6
+                ? "badge-warn"
+                : "badge-danger",
+          },
+          {
+            name: "Skincare routine",
+            val: skincare,
+            weight: 2.2,
+            max: 10,
+            label:
+              skincare >= 8 ? "Strong" : skincare >= 5 ? "Adequate" : "Minimal",
+            color:
+              skincare >= 8
+                ? "badge-success"
+                : skincare >= 5
+                ? "badge-warn"
+                : "badge-danger",
+          },
+          {
+            name: "Smoking",
+            val: 10 - smoking * 2,
+            weight: 3.5,
+            max: 10,
+            label: smoking === 0 ? "None" : smoking < 1 ? "Light" : "Heavy",
+            color:
+              smoking === 0
+                ? "badge-success"
+                : smoking < 1
+                ? "badge-warn"
+                : "badge-danger",
+          },
+          {
+            name: "Alcohol",
+            val: 10 - alcohol / 2,
+            weight: 0.6,
+            max: 10,
+            label: alcohol < 4 ? "Light" : alcohol < 10 ? "Moderate" : "Heavy",
+            color:
+              alcohol < 4
+                ? "badge-success"
+                : alcohol < 10
+                ? "badge-warn"
+                : "badge-danger",
+          },
+        ];
+
+        const riskList = document.getElementById("riskList");
+        riskList.innerHTML = "";
+        factors.forEach((f) => {
+          const pct = Math.round((f.val / f.max) * 100);
+          const row = document.createElement("div");
+          row.style.cssText =
+            "padding:12px 0;border-bottom:1px solid var(--color-border)";
+          row.innerHTML = `
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <div style="font-weight:500;font-size:0.95rem">${f.name}</div>
+        <span class="badge ${f.color}">${f.label}</span>
+      </div>
+      <div class="test-bar"><div class="test-bar-fill" style="width:${pct}%"></div></div>
+    `;
+          riskList.appendChild(row);
+        });
+
+        // Current path specifics
+        const elast = Math.max(40, 87 - (pathScore - 50) * 0.5 - years * 0.4);
+        const pigm = Math.max(50, 92 - (pathScore - 50) * 0.6 - years * 0.5);
+        const vol = Math.max(45, 89 - (pathScore - 50) * 0.7 - years * 0.6);
+        const crows = pathScore > 65 ? "Moderate" : "Mild";
+        const perc = `+${
+          Math.round(years * 0.4 * (pathScore / 50) * 10) / 10
+        } yrs`;
+        document.getElementById("currentElast").textContent =
+          Math.round(elast) + "%";
+        document.getElementById("currentPigm").textContent =
+          Math.round(pigm) + "%";
+        document.getElementById("currentVol").textContent =
+          Math.round(vol) + "%";
+        document.getElementById("currentCrows").textContent = crows;
+        document.getElementById("currentPercAge").textContent = perc;
+
+        document.getElementById(
+          "deltaBadge"
+        ).innerHTML = `Δ vs optimized: <strong>${Math.round(
+          optimizedScore - yourScore
+        )} pts</strong>`;
+      }
+
+      // Timeline click
+      document.querySelectorAll(".age-step").forEach((step) => {
+        step.addEventListener("click", () => {
+          document
+            .querySelectorAll(".age-step")
+            .forEach((s) => s.classList.remove("active"));
+          step.classList.add("active");
+          activeYear = parseInt(step.dataset.year);
+          updateSim();
+        });
+      });
+
+      updateSim();
+    </script>
+  </body>
+</html>

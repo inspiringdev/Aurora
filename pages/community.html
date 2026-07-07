@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="padding-top: 32px">
+      <div class="container">
+        <div
+          class="row"
+          style="
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+          "
+        >
+          <div>
+            <div class="eyebrow">Novel feature</div>
+            <h1 class="headline mt-3">Community comparison</h1>
+            <p class="text-muted">
+              Anonymized insights from 50,000+ members. All data is aggregated —
+              no individual is identifiable.
+            </p>
+          </div>
+        </div>
+
+        <!-- Privacy notice -->
+        <div
+          class="card mb-5"
+          style="
+            background: rgba(110, 207, 151, 0.05);
+            border-color: rgba(110, 207, 151, 0.25);
+          "
+        >
+          <div class="row gap-3">
+            <div style="color: var(--color-success); font-size: 1.6rem">🔒</div>
+            <div>
+              <h4 style="color: var(--color-success)">
+                Your privacy is mathematically protected
+              </h4>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                All comparisons use <strong>k-anonymity (k=100)</strong>: data
+                is only shown when at least 100 members match your demographic
+                group. Individual scores are never shared, sold, or linked to
+                identity. You can opt out of community comparisons at any time.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demographic selector -->
+        <div class="grid grid-4 mb-5">
+          <div class="form-group">
+            <label class="form-label">Age group</label>
+            <select class="form-select" id="ageSelect" onchange="render()">
+              <option>20-25</option>
+              <option selected>25-30</option>
+              <option>30-35</option>
+              <option>35-40</option>
+              <option>40-50</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select class="form-select" id="genderSelect" onchange="render()">
+              <option selected>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ethnicity</label>
+            <select
+              class="form-select"
+              id="ethnicitySelect"
+              onchange="render()"
+            >
+              <option selected>European descent</option>
+              <option>East Asian</option>
+              <option>South Asian</option>
+              <option>African descent</option>
+              <option>Middle Eastern / North African</option>
+              <option>Latine / Hispanic</option>
+              <option>Mixed / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sample size</label>
+            <input class="form-input" value="3,847 members" disabled />
+          </div>
+        </div>
+
+        <!-- Overall ranking -->
+        <div class="grid grid-2 mb-5">
+          <div class="card">
+            <div
+              class="row"
+              style="justify-content: space-between; margin-bottom: 16px"
+            >
+              <h3>Your overall ranking</h3>
+              <span class="badge badge-success">Top 38%</span>
+            </div>
+            <div
+              style="
+                position: relative;
+                height: 60px;
+                background: rgba(20, 16, 10, 0.04);
+                border-radius: var(--r-full);
+                overflow: hidden;
+                margin: 24px 0;
+              "
+            >
+              <div
+                style="
+                  position: absolute;
+                  left: 38%;
+                  top: 0;
+                  bottom: 0;
+                  width: 4px;
+                  background: var(--color-accent);
+                  box-shadow: 0 0 12px var(--color-accent);
+                "
+              ></div>
+              <div
+                style="
+                  position: absolute;
+                  left: 38%;
+                  top: -30px;
+                  font-size: 0.85rem;
+                  color: var(--color-accent);
+                  transform: translateX(-50%);
+                "
+              >
+                <strong>You: 74</strong>
+              </div>
+              <div
+                style="
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  bottom: 0;
+                  width: 0%;
+                  background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(200, 162, 122, 0.2)
+                  );
+                "
+              ></div>
+            </div>
+            <div
+              class="row"
+              style="
+                justify-content: space-between;
+                font-size: 0.85rem;
+                color: var(--color-text-dim);
+              "
+            >
+              <span>Lowest: 41</span>
+              <span>Median: 71</span>
+              <span>Top 1%: 92+</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 16px">Percentile by category</h3>
+            <div id="percentileList" class="stack"></div>
+          </div>
+        </div>
+
+        <!-- Distribution chart -->
+        <div class="card mb-5">
+          <div
+            class="row"
+            style="justify-content: space-between; margin-bottom: 24px"
+          >
+            <div>
+              <div class="eyebrow">Score distribution</div>
+              <h3 style="margin-top: 4px">How your group is distributed</h3>
+            </div>
+            <div class="row gap-3">
+              <span class="badge">n = 3,847</span>
+              <span class="badge">μ = 71.4</span>
+              <span class="badge">σ = 9.8</span>
+            </div>
+          </div>
+          <div style="position: relative; height: 280px">
+            <canvas id="distChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Style recommender -->
+        <div class="card mb-5">
+          <div
+            class="row"
+            style="justify-content: space-between; margin-bottom: 16px"
+          >
+            <div>
+              <div class="eyebrow">Style & expression recommender</div>
+              <h3 style="margin-top: 4px">
+                AI-curated styling for your features
+              </h3>
+            </div>
+            <span class="badge badge-success">Personalized</span>
+          </div>
+          <div class="grid grid-4" id="styleGrid"></div>
+        </div>
+
+        <!-- Ethnicity-aware insights -->
+        <div class="grid grid-2 mb-5">
+          <div class="card">
+            <h3 style="margin-bottom: 16px">Your ethnicity-aware strengths</h3>
+            <ul class="stack" style="list-style: none">
+              <li
+                class="row gap-3"
+                style="
+                  padding: 10px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-success)">✓</span>
+                <div>
+                  <strong>Strong brow-to-eye contrast</strong>
+                  <div class="text-muted" style="font-size: 0.85rem">
+                    Highly valued in your demographic — emphasizes
+                    expressiveness.
+                  </div>
+                </div>
+              </li>
+              <li
+                class="row gap-3"
+                style="
+                  padding: 10px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-success)">✓</span>
+                <div>
+                  <strong>Defined jawline</strong>
+                  <div class="text-muted" style="font-size: 0.85rem">
+                    Above average for your age & ethnicity — preserve via
+                    posture work.
+                  </div>
+                </div>
+              </li>
+              <li
+                class="row gap-3"
+                style="
+                  padding: 10px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-success)">✓</span>
+                <div>
+                  <strong>Cheekbone projection</strong>
+                  <div class="text-muted" style="font-size: 0.85rem">
+                    Top quartile — works in your favor for perceived youth.
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom: 16px">Areas where your group excels</h3>
+            <div style="position: relative; height: 280px">
+              <canvas id="groupRadar"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+      const a = AURORA.ensureAnalysis();
+
+      const styles = [
+        {
+          name: "Recommended haircut",
+          emoji: "💇",
+          primary: "Long layers with face-framing",
+          alt: "Side-swept bangs",
+          match: 92,
+        },
+        {
+          name: "Glasses frame",
+          emoji: "👓",
+          primary: "Soft cat-eye, thin metal",
+          alt: "Round acetate",
+          match: 88,
+        },
+        {
+          name: "Beard style",
+          emoji: "🧔",
+          primary: "Light stubble, defined neckline",
+          alt: "Goatee (not full beard)",
+          match: 76,
+        },
+        {
+          name: "Makeup style",
+          emoji: "💄",
+          primary: "Natural 'clean girl' aesthetic",
+          alt: "Soft smoky eye",
+          match: 94,
+        },
+        {
+          name: "Lip color",
+          emoji: "👄",
+          primary: "Rose-nude (MAC Velvet Teddy)",
+          alt: "Mauve-pink",
+          match: 89,
+        },
+        {
+          name: "Brow shape",
+          emoji: "🤨",
+          primary: "Soft arch, brushed up",
+          alt: "Straight & full",
+          match: 91,
+        },
+        {
+          name: "Earrings",
+          emoji: "✨",
+          primary: "Small hoops or drop earrings",
+          alt: "Minimal studs",
+          match: 85,
+        },
+        {
+          name: "Neckline",
+          emoji: "👕",
+          primary: "V-neck or scoop",
+          alt: "Crew (avoid)",
+          match: 82,
+        },
+      ];
+
+      function render() {
+        // Percentile list
+        const pl = document.getElementById("percentileList");
+        pl.innerHTML = "";
+        Object.entries(a.categories)
+          .slice(0, 6)
+          .forEach(([id, c]) => {
+            const pct = Math.round((c.avg / 100) * 100);
+            const row = document.createElement("div");
+            row.innerHTML = `
+      <div class="row" style="justify-content:space-between;margin-bottom:6px;font-size:0.9rem">
+        <span>${c.label}</span>
+        <strong>${pct}th percentile</strong>
+      </div>
+      <div class="test-bar" style="margin-bottom:12px"><div class="test-bar-fill" style="width:${pct}%"></div></div>
+    `;
+            pl.appendChild(row);
+          });
+
+        // Distribution chart
+        const distCtx = document.getElementById("distChart").getContext("2d");
+        if (window.distChartInstance) window.distChartInstance.destroy();
+        const buckets = Array.from({ length: 14 }, (_, i) => 40 + i * 4);
+        const counts = buckets.map((b, i) => {
+          const z = (b - 71.4) / 9.8;
+          return Math.round(((3847 * Math.exp(-0.5 * z * z)) / 9.8) * 4);
+        });
+        // Highlight user's bucket
+        const userBucketIdx = buckets.findIndex(
+          (b) => a.overall >= b && a.overall < b + 4
+        );
+        const colors = buckets.map((_, i) =>
+          i === userBucketIdx ? "#c8a27a" : "rgba(122, 143, 184, 0.5)"
+        );
+        window.distChartInstance = new Chart(distCtx, {
+          type: "bar",
+          data: {
+            labels: buckets.map((b) => b + "-" + (b + 3)),
+            datasets: [
+              {
+                data: counts,
+                backgroundColor: colors,
+                borderRadius: 4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) =>
+                    `${ctx.raw.toLocaleString()} members · score ${ctx.label}`,
+                },
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: "rgba(20, 16, 10, 0.04)" },
+                ticks: { color: "#6e6e80" },
+              },
+              x: { grid: { display: false }, ticks: { color: "#6e6e80" } },
+            },
+          },
+        });
+
+        // Style grid
+        const sg = document.getElementById("styleGrid");
+        sg.innerHTML = "";
+        styles.forEach((s) => {
+          const card = document.createElement("div");
+          card.className = "card text-center";
+          card.style.cssText = "padding:20px";
+          card.innerHTML = `
+      <div style="font-size:2rem;margin-bottom:8px">${s.emoji}</div>
+      <div class="text-muted" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em">${
+        s.name
+      }</div>
+      <h4 style="margin-top:8px;font-size:1rem">${s.primary}</h4>
+      <div class="text-muted mt-2" style="font-size:0.8rem">Alt: ${s.alt}</div>
+      <div class="mt-3 row" style="justify-content:center">
+        <span class="badge ${
+          s.match > 85 ? "badge-success" : s.match > 75 ? "badge-warn" : ""
+        }">${s.match}% match</span>
+      </div>
+    `;
+          sg.appendChild(card);
+        });
+
+        // Group radar
+        const radCtx = document.getElementById("groupRadar").getContext("2d");
+        if (window.radarInstance) window.radarInstance.destroy();
+        window.radarInstance = new Chart(radCtx, {
+          type: "radar",
+          data: {
+            labels: ["Skin clarity", "Symmetry", "Jaw", "Eyes", "Lips", "Brow"],
+            datasets: [
+              {
+                label: "Your group average",
+                data: [72, 78, 68, 74, 71, 70],
+                backgroundColor: "rgba(122, 143, 184, 0.2)",
+                borderColor: "#7a8fb8",
+                borderWidth: 2,
+                pointBackgroundColor: "#7a8fb8",
+              },
+              {
+                label: "You",
+                data: [
+                  a.biometrics.skinClarity,
+                  a.biometrics.symmetry,
+                  a.biometrics.jawDefinition,
+                  a.biometrics.eyeAppeal,
+                  a.biometrics.lipFullness,
+                  a.categories.brows.avg,
+                ],
+                backgroundColor: "rgba(200, 162, 122, 0.18)",
+                borderColor: "#c8a27a",
+                borderWidth: 2,
+                pointBackgroundColor: "#c8a27a",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { color: "#a0a0b0", font: { size: 10 } },
+              },
+            },
+            scales: {
+              r: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { display: false },
+                grid: { color: "rgba(20, 16, 10, 0.06)" },
+                angleLines: { color: "rgba(20, 16, 10, 0.08)" },
+                pointLabels: { color: "#a0a0b0", font: { size: 10 } },
+              },
+            },
+          },
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>

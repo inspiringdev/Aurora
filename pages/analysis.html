@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marker Analysis — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="padding-top: 32px">
+      <div class="container">
+        <div
+          class="row"
+          style="justify-content: space-between; flex-wrap: wrap; gap: 16px"
+        >
+          <div>
+            <div class="eyebrow">160+ Beauty Markers</div>
+            <h1 class="headline mt-3">Detailed marker analysis</h1>
+            <p class="text-muted">
+              Every measurement, with deviation from the ideal and the science
+              behind each scoring.
+            </p>
+          </div>
+          <div class="row gap-3">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search markers..."
+              style="
+                background: rgba(20, 16, 10, 0.04);
+                border: 1px solid var(--color-border-strong);
+                border-radius: 999px;
+                padding: 10px 18px;
+                color: inherit;
+                outline: none;
+                width: 240px;
+              "
+            />
+          </div>
+        </div>
+
+        <div class="dash-layout">
+          <!-- Sidebar -->
+          <aside class="dash-sidebar">
+            <div
+              class="text-muted"
+              style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                padding: 0 16px 8px;
+              "
+            >
+              Categories
+            </div>
+            <ul class="dash-nav" id="catNav"></ul>
+            <div class="divider"></div>
+            <div style="padding: 0 16px">
+              <div class="eyebrow mb-2">Score key</div>
+              <div class="stack" style="font-size: 0.8rem">
+                <div class="row" style="justify-content: space-between">
+                  <span>Excellent</span
+                  ><span class="badge badge-success">80+</span>
+                </div>
+                <div class="row" style="justify-content: space-between">
+                  <span>Good</span
+                  ><span class="badge badge-success">65-79</span>
+                </div>
+                <div class="row" style="justify-content: space-between">
+                  <span>Moderate</span
+                  ><span class="badge badge-warn">50-64</span>
+                </div>
+                <div class="row" style="justify-content: space-between">
+                  <span>Needs work</span
+                  ><span class="badge badge-danger">&lt; 50</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main content -->
+          <main>
+            <!-- Tabs -->
+            <div class="tabs" id="tabs"></div>
+
+            <!-- Visual diagram for selected category -->
+            <div class="card mb-5">
+              <div
+                class="row"
+                style="justify-content: space-between; margin-bottom: 16px"
+              >
+                <h3 id="catTitle">--</h3>
+                <div class="row gap-3">
+                  <span class="text-muted" style="font-size: 0.85rem"
+                    ><span id="catAvg">--</span> avg</span
+                  >
+                  <span class="badge" id="catCount">--</span>
+                </div>
+              </div>
+              <div
+                id="catDiagram"
+                style="
+                  position: relative;
+                  height: 260px;
+                  background: radial-gradient(
+                    circle,
+                    rgba(200, 162, 122, 0.04),
+                    transparent 70%
+                  );
+                  border-radius: var(--r-md);
+                  overflow: hidden;
+                "
+              ></div>
+            </div>
+
+            <!-- Marker list -->
+            <div class="card">
+              <h3 style="margin-bottom: 16px">All markers in this category</h3>
+              <div id="markerList"></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+      const a = AURORA.ensureAnalysis();
+
+      // Build category nav
+      const nav = document.getElementById("catNav");
+      const tabs = document.getElementById("tabs");
+      let activeCat = Object.keys(a.categories)[0];
+
+      Object.entries(a.categories).forEach(([id, c]) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="#" data-cat="${id}" class="${
+          id === activeCat ? "active" : ""
+        }">
+    ${
+      c.label
+    } <span style="float:right;font-size:0.8rem;color:var(--color-text-dim)">${
+          c.avg
+        }</span>
+  </a>`;
+        nav.appendChild(li);
+
+        const tab = document.createElement("button");
+        tab.className = "tab" + (id === activeCat ? " active" : "");
+        tab.textContent = `${c.label} (${c.items.length})`;
+        tab.dataset.cat = id;
+        tabs.appendChild(tab);
+      });
+
+      nav.addEventListener("click", (e) => {
+        e.preventDefault();
+        const a_ = e.target.closest("a");
+        if (!a_) return;
+        setActive(a_.dataset.cat);
+      });
+      tabs.addEventListener("click", (e) => {
+        if (e.target.classList.contains("tab")) setActive(e.target.dataset.cat);
+      });
+
+      function setActive(id) {
+        activeCat = id;
+        nav
+          .querySelectorAll("a")
+          .forEach((x) => x.classList.toggle("active", x.dataset.cat === id));
+        tabs
+          .querySelectorAll(".tab")
+          .forEach((x) => x.classList.toggle("active", x.dataset.cat === id));
+        render();
+      }
+
+      function render() {
+        const c = a.categories[activeCat];
+        document.getElementById("catTitle").textContent = c.label;
+        document.getElementById("catAvg").textContent = c.avg;
+        document.getElementById("catCount").textContent =
+          c.items.length + " tests";
+
+        // Diagram: simple visual breakdown
+        const diagram = document.getElementById("catDiagram");
+        diagram.innerHTML = "";
+        const svg = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "svg"
+        );
+        svg.setAttribute("viewBox", "0 0 600 240");
+        svg.style.width = "100%";
+        svg.style.height = "100%";
+        // Background face outline (silhouette)
+        const bg = `
+    <defs>
+      <radialGradient id="bg-${activeCat}">
+        <stop offset="0%" stop-color="rgba(200,162,122,0.10)"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </radialGradient>
+    </defs>
+    <circle cx="300" cy="120" r="100" fill="url(#bg-${activeCat})"/>
+    <ellipse cx="300" cy="120" rx="68" ry="92" fill="none" stroke="rgba(20, 16, 10, 0.08)" stroke-width="1.5"/>
+    <line x1="300" y1="28" x2="300" y2="212" stroke="rgba(20, 16, 10, 0.04)" stroke-dasharray="3,4"/>
+    <line x1="232" y1="120" x2="368" y2="120" stroke="rgba(20, 16, 10, 0.04)" stroke-dasharray="3,4"/>
+  `;
+        svg.innerHTML = bg;
+
+        // Plot markers as dots based on score
+        const colors = { high: "#6ecf97", mid: "#c8a27a", low: "#e07b7b" };
+        c.items.slice(0, 30).forEach((it, i) => {
+          const angle = (i / Math.min(30, c.items.length)) * Math.PI * 2;
+          const r = 60 + (it.score / 100) * 35;
+          const x = 300 + Math.cos(angle) * r;
+          const y = 120 + Math.sin(angle) * r * 0.85;
+          const color =
+            it.score >= 80
+              ? colors.high
+              : it.score >= 50
+              ? colors.mid
+              : colors.low;
+          const dot = `<circle cx="${x}" cy="${y}" r="${
+            3 + it.score / 30
+          }" fill="${color}" opacity="${0.4 + it.score / 200}"><title>${
+            it.name
+          }: ${it.score}</title></circle>`;
+          svg.insertAdjacentHTML("beforeend", dot);
+        });
+
+        // Center label
+        svg.insertAdjacentHTML(
+          "beforeend",
+          `
+    <text x="300" y="118" text-anchor="middle" fill="#a0a0b0" font-size="11" font-family="Inter">${c.label}</text>
+    <text x="300" y="138" text-anchor="middle" fill="#c8a27a" font-size="22" font-weight="600" font-family="Playfair Display">${c.avg}</text>
+  `
+        );
+
+        diagram.appendChild(svg);
+
+        // Marker list
+        const list = document.getElementById("markerList");
+        list.innerHTML = "";
+        const q = (
+          document.getElementById("searchInput").value || ""
+        ).toLowerCase();
+        const filtered = c.items.filter(
+          (it) => !q || it.name.toLowerCase().includes(q)
+        );
+        filtered.forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "test-row";
+          const pct = Math.round((it.score / 100) * 100);
+          const idealPct = Math.round((it.ideal / 100) * 100);
+          row.innerHTML = `
+      <div>
+        <div class="test-name">${it.name}</div>
+        <div class="text-muted" style="font-size:0.8rem;margin-top:4px">${
+          it.notes
+        }</div>
+      </div>
+      <div>
+        <div class="test-bar">
+          <div class="test-bar-fill" style="width:${pct}%"></div>
+          <div class="test-bar-marker" style="left:${idealPct}%"></div>
+        </div>
+        <div class="row mt-2" style="font-size:0.75rem;color:var(--color-text-dim)">
+          <span>0%</span><span style="margin-left:auto">Your: <strong style="color:var(--color-text)">${
+            it.score
+          }</strong></span>
+          <span style="margin-left:12px">Ideal: ${
+            it.ideal
+          }</span><span style="margin-left:auto">100%</span>
+        </div>
+      </div>
+      <div class="test-score">
+        ${
+          it.score >= 80
+            ? '<span class="badge badge-success">High</span>'
+            : it.score >= 50
+            ? '<span class="badge badge-warn">Mid</span>'
+            : '<span class="badge badge-danger">Low</span>'
+        }
+      </div>
+    `;
+          list.appendChild(row);
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML =
+            '<div class="text-muted text-center" style="padding:40px">No markers match your search.</div>';
+        }
+      }
+
+      document.getElementById("searchInput").addEventListener("input", render);
+
+      render();
+    </script>
+  </body>
+</html>

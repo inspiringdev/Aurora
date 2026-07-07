@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analyzing — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="min-height: 80vh; display: flex; align-items: center">
+      <div class="container-narrow text-center">
+        <!-- Animated face scan -->
+        <div
+          style="
+            position: relative;
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 48px;
+          "
+        >
+          <div
+            style="
+              position: absolute;
+              inset: 0;
+              border-radius: 50%;
+              background: radial-gradient(
+                circle,
+                rgba(200, 162, 122, 0.18),
+                transparent 70%
+              );
+              animation: pulse 2s ease-in-out infinite;
+            "
+          ></div>
+          <div
+            style="
+              position: absolute;
+              inset: 24px;
+              border-radius: 50%;
+              border: 2px solid var(--color-accent);
+              opacity: 0.4;
+              animation: spin 6s linear infinite;
+            "
+          ></div>
+          <div
+            style="
+              position: absolute;
+              inset: 48px;
+              border-radius: 50%;
+              border: 1.5px dashed var(--color-accent);
+              opacity: 0.7;
+              animation: spin 12s linear infinite reverse;
+            "
+          ></div>
+          <div
+            style="
+              position: absolute;
+              inset: 0;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 3.5rem;
+            "
+          >
+            👤
+          </div>
+          <!-- Scanning line -->
+          <div
+            id="scanLine"
+            style="
+              position: absolute;
+              left: 20%;
+              right: 20%;
+              height: 2px;
+              background: linear-gradient(
+                90deg,
+                transparent,
+                var(--color-accent),
+                transparent
+              );
+              box-shadow: 0 0 12px var(--color-accent);
+              top: 30%;
+              animation: scan 2.4s ease-in-out infinite;
+            "
+          ></div>
+        </div>
+
+        <h1 class="display-2 mb-3" id="stageTitle">Analyzing your photos</h1>
+        <p class="subhead" style="margin: 0 auto 40px" id="stageSubtitle">
+          Our AI is mapping 468 facial landmarks across 6 angles. This usually
+          takes 30-60 seconds.
+        </p>
+
+        <!-- Progress -->
+        <div style="max-width: 480px; margin: 0 auto">
+          <div
+            style="
+              height: 6px;
+              background: rgba(20, 16, 10, 0.06);
+              border-radius: 999px;
+              overflow: hidden;
+            "
+          >
+            <div
+              id="progressBar"
+              style="
+                height: 100%;
+                width: 0%;
+                background: linear-gradient(
+                  90deg,
+                  var(--color-secondary),
+                  var(--color-accent)
+                );
+                border-radius: 999px;
+                transition: width 0.6s ease;
+              "
+            ></div>
+          </div>
+          <div class="row mt-3" style="justify-content: space-between">
+            <div
+              id="progressText"
+              class="text-muted"
+              style="font-size: 0.85rem; font-family: var(--font-mono)"
+            >
+              Initializing models...
+            </div>
+            <div
+              id="progressPct"
+              class="text-accent"
+              style="
+                font-size: 0.85rem;
+                font-family: var(--font-mono);
+                font-weight: 600;
+              "
+            >
+              0%
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage log -->
+        <div
+          class="card mt-7 text-left"
+          style="max-width: 560px; margin: 40px auto 0"
+        >
+          <div class="eyebrow mb-3">Pipeline</div>
+          <div
+            id="stageLog"
+            class="stack"
+            style="
+              font-family: var(--font-mono);
+              font-size: 0.85rem;
+              max-height: 240px;
+              overflow: hidden;
+            "
+          ></div>
+        </div>
+
+        <p class="text-muted mt-6" style="font-size: 0.85rem">
+          Your images are processed on encrypted GPU servers and deleted within
+          1 hour.
+        </p>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <style>
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.7;
+        }
+      }
+      @keyframes spin {
+        from {
+          transform: rotate(0);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes scan {
+        0%,
+        100% {
+          top: 15%;
+        }
+        50% {
+          top: 85%;
+        }
+      }
+      .log-line {
+        padding: 6px 0;
+        color: var(--color-text-muted);
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .log-line.done {
+        color: var(--color-text);
+      }
+      .log-line.done::before {
+        content: "✓";
+        color: var(--color-success);
+        font-weight: bold;
+      }
+      .log-line.active {
+        color: var(--color-accent);
+      }
+      .log-line.active::before {
+        content: "●";
+        animation: pulse 1.2s infinite;
+      }
+    </style>
+
+    <script src="../js/data.js"></script>
+    <script>
+      const stages = [
+        {
+          pct: 8,
+          title: "Analyzing your photos",
+          subtitle: "Mapping 468 facial landmarks across 6 angles",
+          log: "Loading image batch (6 photos)",
+        },
+        {
+          pct: 18,
+          title: "Detecting facial landmarks",
+          subtitle: "Identifying 468 points per photo (2,808 total)",
+          log: "Running landmark detection model (98.4% confidence)",
+        },
+        {
+          pct: 30,
+          title: "Measuring biometric ratios",
+          subtitle: "Calculating thirds, fifths, canthal tilt, symmetry",
+          log: "Computing facial geometry ratios",
+        },
+        {
+          pct: 42,
+          title: "Evaluating 160+ beauty markers",
+          subtitle: "Per-feature scoring against population norms",
+          log: "Running beauty-marker classifier",
+        },
+        {
+          pct: 55,
+          title: "Computing category scores",
+          subtitle: "Brows, eyes, nose, lips, cheeks, jaw, chin, skin",
+          log: "Aggregating weighted category scores",
+        },
+        {
+          pct: 67,
+          title: "Generating future-you visualization",
+          subtitle: "Identity-preserving, ethnicity-aware morph",
+          log: "Loading morph-diffusion model",
+        },
+        {
+          pct: 78,
+          title: "Drafting your personalized protocol",
+          subtitle: "Matching recommendations to your biometrics",
+          log: "Generating protocol steps from library",
+        },
+        {
+          pct: 88,
+          title: "Human quality review",
+          subtitle: "An aesthetician verifies the analysis",
+          log: "Submission queued for human review",
+        },
+        {
+          pct: 96,
+          title: "Compiling your report",
+          subtitle: "Assembling PDFs, visualizations, and tracking plan",
+          log: "Rendering final PDF (3 formats)",
+        },
+        {
+          pct: 100,
+          title: "Ready!",
+          subtitle: "Redirecting to your dashboard...",
+          log: "Report ready",
+        },
+      ];
+
+      const logEl = document.getElementById("stageLog");
+      const titleEl = document.getElementById("stageTitle");
+      const subEl = document.getElementById("stageSubtitle");
+      const bar = document.getElementById("progressBar");
+      const pctEl = document.getElementById("progressPct");
+      const textEl = document.getElementById("progressText");
+
+      let idx = 0;
+      function tick() {
+        if (idx >= stages.length) {
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 600);
+          return;
+        }
+        const s = stages[idx];
+        bar.style.width = s.pct + "%";
+        pctEl.textContent = s.pct + "%";
+        titleEl.textContent = s.title;
+        subEl.textContent = s.subtitle;
+        textEl.textContent = `Stage ${idx + 1}/${stages.length}`;
+
+        const logLine = document.createElement("div");
+        logLine.className = "log-line active";
+        logLine.textContent = s.log;
+        logEl.appendChild(logLine);
+
+        setTimeout(() => {
+          logLine.classList.remove("active");
+          logLine.classList.add("done");
+          idx++;
+          tick();
+        }, 700 + Math.random() * 300);
+      }
+
+      setTimeout(tick, 400);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURORA — Improve Your Looks Without Surgery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <!-- ============================================================
+     HERO — full-bleed illustrated portrait, floating nav on top
+     ============================================================ -->
+    <section
+      class="hero"
+      style="
+        position: relative;
+        min-height: 92vh;
+        display: flex;
+        align-items: center;
+        padding: 0;
+        overflow: hidden;
+      "
+    >
+      <div style="position: absolute; inset: 0; z-index: 0">
+        <div
+          class="face-illust tone-b"
+          style="width: 100%; height: 100%"
+          id="heroFaceStage"
+        ></div>
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+              90deg,
+              rgba(250, 248, 245, 0.97) 0%,
+              rgba(250, 248, 245, 0.75) 35%,
+              rgba(250, 248, 245, 0.15) 65%,
+              transparent 100%
+            );
+          "
+        ></div>
+      </div>
+
+      <div
+        class="container"
+        style="
+          position: relative;
+          z-index: 1;
+          padding-top: 80px;
+          text-align: left;
+        "
+      >
+        <div class="badge mb-5" style="background: rgba(255, 255, 255, 0.7)">
+          <span
+            style="
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: var(--color-success);
+              display: inline-block;
+              margin-right: 6px;
+            "
+          ></span
+          >Now serving 50,000+ members worldwide
+        </div>
+        <h1 class="display-1" style="max-width: 680px">
+          Improve your looks<br />without
+          <em style="color: var(--color-accent); font-style: italic"
+            >surgery.</em
+          >
+        </h1>
+        <p class="subhead mt-4" style="max-width: 520px; margin-left: 0">
+          Get your personalized facial analysis and transformation plan based on
+          your unique features — no clinics, no guesswork.
+        </p>
+        <div class="row gap-3 mt-5">
+          <a href="pages/upload.html" class="btn btn-primary btn-lg"
+            >Start my plan</a
+          >
+          <a
+            href="about.html"
+            class="btn btn-ghost btn-lg"
+            style="background: rgba(255, 255, 255, 0.6)"
+            >How it works</a
+          >
+        </div>
+
+        <div class="row gap-6 mt-7" style="flex-wrap: wrap">
+          <div>
+            <div class="eyebrow">Based on science</div>
+            <div class="text-muted mt-2" style="font-size: 0.9rem">
+              Using the latest research
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow">Personalized</div>
+            <div class="text-muted mt-2" style="font-size: 0.9rem">
+              Based on your demographics
+            </div>
+          </div>
+          <div>
+            <div class="eyebrow">Without surgery</div>
+            <div class="text-muted mt-2" style="font-size: 0.9rem">
+              100% non-surgical changes
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- As seen in -->
+    <section
+      style="
+        padding: var(--s-6) 0;
+        border-bottom: 1px solid var(--color-border);
+      "
+    >
+      <div class="container">
+        <div
+          class="text-center text-muted mb-4"
+          style="
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+          "
+        >
+          As seen in
+        </div>
+        <div
+          class="row"
+          style="
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+            opacity: 0.55;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+          "
+        >
+          <span>GQ</span><span>WIRED</span><span>New York Post</span
+          ><span>USA TODAY</span><span>The Guardian</span><span>Daily Mail</span
+          ><span>Business Insider</span><span>COSMOPOLITAN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     LIFE-CHANGING TRANSFORMATIONS — draggable before/after sliders
+     ============================================================ -->
+    <section>
+      <div class="container">
+        <div class="grid grid-2" style="align-items: center; gap: 48px">
+          <div>
+            <div class="badge mb-4">NEW APPROACH</div>
+            <h2 class="display-2">
+              Life-changing<br /><span class="text-muted">transformations</span>
+            </h2>
+            <p class="subhead mt-4" style="margin: 16px 0 0">
+              Research consistently demonstrates the diverse, wide-ranging
+              benefits of physical attractiveness.
+            </p>
+            <ol class="stack mt-5" style="list-style: none; font-size: 0.95rem">
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[1]</span
+                >
+                Get more career opportunities
+              </li>
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[2]</span
+                >
+                Boost your self-confidence
+              </li>
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[3]</span
+                >
+                Make a stronger first impression
+              </li>
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[4]</span
+                >
+                Improve your dating life
+              </li>
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[5]</span
+                >
+                Enhance your quality of life
+              </li>
+            </ol>
+          </div>
+          <div class="grid grid-2 gap-3">
+            <div
+              class="compare-slider"
+              data-compare
+              data-tone-before="a"
+              data-tone-after="b"
+              data-start="50"
+            ></div>
+            <div
+              class="compare-slider"
+              data-compare
+              data-tone-before="a"
+              data-tone-after="b"
+              data-start="50"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     A NEW WAY TO GLOW-UP — old way vs new way
+     ============================================================ -->
+    <section style="background: var(--color-bg-elev)">
+      <div class="container">
+        <div class="text-center mb-6">
+          <div class="badge mb-4">PERSONALIZED ANALYSIS</div>
+          <h2 class="display-2">
+            A new way to <span class="text-muted">glow-up</span>
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            The beauty industry is broken, with companies and doctors giving
+            "one size fits all" advice, and many people undergoing unnecessary
+            procedures they don't need.
+          </p>
+        </div>
+
+        <div class="way-row old mb-3">
+          <div class="way-label eyebrow">The old way</div>
+          <div class="way-steps">
+            <div class="way-step">
+              <div class="way-connector"></div>
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 1</div>
+              <div class="step-title">Fixate on one feature</div>
+            </div>
+            <div class="way-step">
+              <div class="way-connector"></div>
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 2</div>
+              <div class="step-title">Visit a clinic</div>
+            </div>
+            <div class="way-step">
+              <div class="way-connector"></div>
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 3</div>
+              <div class="step-title">No assessment</div>
+            </div>
+            <div class="way-step">
+              <div class="way-connector"></div>
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 4</div>
+              <div class="step-title">Unnecessary surgery</div>
+            </div>
+            <div class="way-step">
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 5</div>
+              <div class="step-title">Poor results</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="way-row new">
+          <div class="way-label eyebrow">The new way</div>
+          <div class="way-steps">
+            <div class="way-step">
+              <div class="way-connector"></div>
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 1</div>
+              <div class="step-title">Consider your face holistically</div>
+            </div>
+            <div class="way-step">
+              <div class="way-connector"></div>
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 2</div>
+              <div class="step-title">Aurora analysis</div>
+            </div>
+            <div class="way-step">
+              <div class="way-connector"></div>
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 3</div>
+              <div class="step-title">See your future self</div>
+            </div>
+            <div class="way-step">
+              <div class="way-connector"></div>
+              <div class="way-step-dot"></div>
+              <div class="step-label">Step 4</div>
+              <div class="step-title">Personalized protocol</div>
+            </div>
+            <div class="way-step">
+              <div
+                class="way-step-dot"
+                style="background: var(--color-accent)"
+              ></div>
+              <div class="step-label">Step 5</div>
+              <div class="step-title">Real results</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     GET YOUR PERSONALIZED PLAN — mockup report stack
+     ============================================================ -->
+    <section>
+      <div class="container">
+        <div class="grid grid-2" style="align-items: center; gap: 48px">
+          <div>
+            <div class="badge mb-4">PERSONALIZED PLAN</div>
+            <h2 class="display-2">
+              Get your personalized<br /><span class="text-muted"
+                >Aurora plan</span
+              >
+            </h2>
+            <p class="subhead mt-4" style="margin: 16px 0 0">
+              Understand your facial features and take action today with a
+              personalized plan designed for your unique facial structure.
+            </p>
+            <ol class="stack mt-5" style="list-style: none; font-size: 0.95rem">
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[1]</span
+                >
+                Get your expert facial analysis
+              </li>
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[2]</span
+                >
+                Visualize your best looking self
+              </li>
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[3]</span
+                >
+                Get your personalized glow-up protocol
+              </li>
+              <li class="row gap-3" style="padding: 6px 0">
+                <span class="text-accent" style="font-family: var(--font-mono)"
+                  >[4]</span
+                >
+                Track your progress and see visible changes
+              </li>
+            </ol>
+            <a href="pages/upload.html" class="btn btn-primary mt-5"
+              >Start my plan</a
+            >
+          </div>
+          <div class="mockup-stack">
+            <div class="mockup-card card-3"></div>
+            <div class="mockup-card card-2"></div>
+            <div class="mockup-card card-1">
+              <div class="mockup-header">
+                <div>
+                  <div class="eyebrow">Report</div>
+                  <h4 style="margin-top: 2px">Jenni's Protocol</h4>
+                </div>
+                <span class="badge">Page 04</span>
+              </div>
+              <div class="mockup-body">
+                <div class="grid grid-2 gap-2 mb-3">
+                  <div
+                    class="compare-slider"
+                    style="aspect-ratio: 1"
+                    data-compare
+                    data-tone-before="a"
+                    data-tone-after="b"
+                    data-start="50"
+                  ></div>
+                  <div
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      justify-content: center;
+                      gap: 8px;
+                    "
+                  >
+                    <div>
+                      <div class="text-muted" style="font-size: 0.75rem">
+                        Real age
+                      </div>
+                      <div
+                        style="
+                          font-family: var(--font-display);
+                          font-size: 1.6rem;
+                        "
+                      >
+                        28
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-muted" style="font-size: 0.75rem">
+                        Visual age
+                      </div>
+                      <div
+                        style="
+                          font-family: var(--font-display);
+                          font-size: 1.6rem;
+                          color: var(--color-accent);
+                        "
+                      >
+                        25
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-muted" style="font-size: 0.85rem">
+                  Your projected face reads
+                  <strong style="color: var(--color-text)"
+                    >3 years younger</strong
+                  >
+                  than you actually are.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     NO NEED FOR SURGERY — side-by-side comparison
+     ============================================================ -->
+    <section style="background: var(--color-bg-elev)">
+      <div class="container">
+        <div class="text-center mb-6">
+          <h2 class="display-2">
+            No need for <span class="text-muted">surgery</span>
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            We combine advanced technology with expert knowledge to give you a
+            personalized, science backed plan. Clear recommendations tailored to
+            your features, goals, and preferences.
+          </p>
+        </div>
+        <div class="grid grid-2 gap-4">
+          <div
+            class="compare-slider"
+            style="aspect-ratio: 3/4"
+            data-compare
+            data-tone-before="a"
+            data-tone-after="b"
+            data-start="35"
+          ></div>
+          <div
+            class="compare-slider"
+            style="aspect-ratio: 3/4"
+            data-compare
+            data-tone-before="b"
+            data-tone-after="a"
+            data-start="65"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     SEE YOUR FUTURE YOU
+     ============================================================ -->
+    <section>
+      <div class="container">
+        <div class="text-center mb-6">
+          <h2 class="display-2">
+            See your <span class="text-muted">future you</span>
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            Ever wondered what your face would look like at its best?
+          </p>
+        </div>
+        <div class="grid grid-3 gap-4" style="align-items: center">
+          <div class="stack gap-4">
+            <div class="card">
+              <div class="row gap-3 mb-2">
+                <div
+                  style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 8px;
+                    overflow: hidden;
+                  "
+                  class="face-illust tone-a"
+                ></div>
+              </div>
+              <h4>Realistic visualization</h4>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                Our technology gives you realistic previews of how small,
+                natural changes look on your face.
+              </p>
+            </div>
+            <div class="card">
+              <div class="row gap-3 mb-2">
+                <div
+                  style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 8px;
+                    overflow: hidden;
+                  "
+                  class="face-illust tone-b"
+                ></div>
+              </div>
+              <h4>Achievable without surgery</h4>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                Any changes we showcase are realistic and achievable without
+                going under the knife.
+              </p>
+            </div>
+          </div>
+          <div
+            class="compare-slider"
+            style="aspect-ratio: 3/4"
+            data-compare
+            data-tone-before="b"
+            data-tone-after="a"
+            data-start="50"
+          ></div>
+          <div class="stack gap-4">
+            <div class="card">
+              <div class="row gap-3 mb-2">
+                <div
+                  style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 8px;
+                    overflow: hidden;
+                  "
+                  class="face-illust tone-a"
+                ></div>
+              </div>
+              <h4>Ethnicity-aware</h4>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                We account for the diversity of human facial features, rejecting
+                one-size-fits-all recommendations.
+              </p>
+            </div>
+            <div class="card">
+              <div class="row gap-3 mb-2">
+                <div
+                  style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 8px;
+                    overflow: hidden;
+                  "
+                  class="face-illust tone-b"
+                ></div>
+              </div>
+              <h4>Visualize before deciding</h4>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                See changes rendered on your own face before committing to
+                anything.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     TRACK YOUR PROGRESS
+     ============================================================ -->
+    <section style="background: var(--color-bg-elev)">
+      <div class="container">
+        <div class="text-center mb-6">
+          <h2 class="display-2">
+            Track your progress<br /><span class="text-muted"
+              >Predict the future</span
+            >
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            Track your progress over time and see how different changes,
+            products or treatment improve your appearance.
+          </p>
+        </div>
+        <div class="grid grid-3 gap-3" style="align-items: stretch">
+          <div class="stack gap-3">
+            <div class="card">
+              <div class="row" style="justify-content: space-between">
+                <h4>Facial femininity</h4>
+                <span class="badge badge-success">Balanced</span>
+              </div>
+              <div
+                style="font-family: var(--font-display); font-size: 2.5rem"
+                class="mt-2"
+              >
+                58
+              </div>
+            </div>
+            <div class="card">
+              <div class="row" style="justify-content: space-between">
+                <h4>Averageness</h4>
+                <span class="badge badge-success">Balanced</span>
+              </div>
+              <div
+                style="font-family: var(--font-display); font-size: 2.5rem"
+                class="mt-2"
+              >
+                50
+              </div>
+            </div>
+          </div>
+          <div class="card" style="padding: 0; overflow: hidden">
+            <div
+              class="face-illust tone-a"
+              style="aspect-ratio: 1; position: relative"
+            >
+              <div
+                class="face-illust-label"
+                style="top: auto; bottom: 16px; left: 16px; right: auto"
+              >
+                Cheek activation · 82 pts
+              </div>
+            </div>
+          </div>
+          <div class="stack gap-3">
+            <div class="card">
+              <div class="row" style="justify-content: space-between">
+                <h4>Homogeneity</h4>
+                <span class="badge badge-warn">Too low</span>
+              </div>
+              <div
+                style="font-family: var(--font-display); font-size: 2.5rem"
+                class="mt-2"
+              >
+                38
+              </div>
+            </div>
+            <div class="card">
+              <div class="row" style="justify-content: space-between">
+                <h4>Proportionality</h4>
+                <span class="badge badge-success">Improving</span>
+              </div>
+              <div
+                style="font-family: var(--font-display); font-size: 2.5rem"
+                class="mt-2"
+              >
+                58
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     STATS — animated counters
+     ============================================================ -->
+    <section>
+      <div class="container">
+        <div class="grid grid-3 stagger">
+          <div class="card text-center">
+            <div class="stat-counter" data-count="2000000" data-suffix="+">
+              0
+            </div>
+            <div class="text-muted mt-2">Followers &amp; members worldwide</div>
+          </div>
+          <div class="card text-center">
+            <div class="stat-counter" data-count="412">0</div>
+            <div class="text-muted mt-2">
+              Peer-reviewed papers behind the model
+            </div>
+          </div>
+          <div class="card text-center">
+            <div class="stat-counter" data-count="160" data-suffix="+">0</div>
+            <div class="text-muted mt-2">Aesthetic tests per analysis</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     ADVISORS
+     ============================================================ -->
+    <section style="background: var(--color-bg-elev)">
+      <div class="container">
+        <div class="text-center mb-6">
+          <div class="badge mb-4">ADVISORS</div>
+          <h2 class="display-2">
+            Advised by the world's leading<br />authorities on
+            <span class="text-muted">facial beauty</span>
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            Built with input from the leaders shaping modern aesthetics.
+          </p>
+        </div>
+        <div class="grid grid-4 gap-4" id="advisorGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     160+ AESTHETIC TESTS
+     ============================================================ -->
+    <section>
+      <div class="container-narrow">
+        <div class="text-center mb-6">
+          <div class="logo-mark" style="margin: 0 auto var(--s-4)"></div>
+          <h2 class="display-2">
+            160+ <span class="text-muted">Aesthetic Tests</span>
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            The following tests are included in your Aurora analysis.
+          </p>
+          <div class="row gap-3 mt-4" style="justify-content: center">
+            <span class="badge">◷ Tested 1x a year</span>
+            <span class="badge">▤ From home</span>
+          </div>
+        </div>
+        <div class="card" style="padding: 0" id="testCatList"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     DISCOVER WHAT MAKES YOU, YOU
+     ============================================================ -->
+    <section style="background: var(--color-bg-elev)">
+      <div class="container">
+        <div
+          class="row"
+          style="
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 32px;
+          "
+        >
+          <h2 class="display-2">
+            Discover what<br /><span class="text-muted">makes you, you.</span>
+          </h2>
+          <a href="pages/upload.html" class="btn btn-primary">Start my plan</a>
+        </div>
+        <div class="grid grid-3 gap-4">
+          <div>
+            <div class="row gap-2 mb-3">
+              <span class="text-mono text-muted" style="font-size: 0.8rem"
+                >[1]</span
+              >
+            </div>
+            <h4>Your most noticeable feature</h4>
+            <p class="text-muted mt-2" style="font-size: 0.9rem">
+              Discover the one trait everyone sees first and how it shapes your
+              entire impression.
+            </p>
+            <div class="card mt-3" style="padding: 0; overflow: hidden">
+              <div class="face-illust tone-b" style="aspect-ratio: 4/3"></div>
+            </div>
+          </div>
+          <div>
+            <div class="row gap-2 mb-3">
+              <span class="text-mono text-muted" style="font-size: 0.8rem"
+                >[2]</span
+              >
+            </div>
+            <h4>How each feature affects your look</h4>
+            <p class="text-muted mt-2" style="font-size: 0.9rem">
+              See how individual features work together to influence balance,
+              symmetry, and overall appearance.
+            </p>
+            <div class="card mt-3" style="padding: 0; overflow: hidden">
+              <div class="face-illust tone-a" style="aspect-ratio: 4/3"></div>
+            </div>
+          </div>
+          <div>
+            <div class="row gap-2 mb-3">
+              <span class="text-mono text-muted" style="font-size: 0.8rem"
+                >[3]</span
+              >
+            </div>
+            <h4>Features with the most potential</h4>
+            <p class="text-muted mt-2" style="font-size: 0.9rem">
+              Find out which of your features have the most potential for
+              improvement.
+            </p>
+            <div class="card mt-3" style="padding: 0; overflow: hidden">
+              <div class="face-illust tone-b" style="aspect-ratio: 4/3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     THE TECHNOLOGY BEHIND YOUR TRANSFORMATION
+     ============================================================ -->
+    <section>
+      <div class="container">
+        <div class="text-center mb-6">
+          <h2 class="display-2">
+            The technology behind<br /><span class="text-muted"
+              >your transformation</span
+            >
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            Our tech and expertise create a personalized, science-backed plan.
+            No guesswork, just smart, personalized advice to help you become the
+            best-looking version of yourself.
+          </p>
+        </div>
+        <div class="grid grid-4 gap-3">
+          <div class="card" style="padding: 0; overflow: hidden">
+            <div class="face-illust tone-a" style="aspect-ratio: 3/4"></div>
+            <div style="padding: 16px">
+              <h4>Precision facial analysis</h4>
+              <p class="text-muted mt-2" style="font-size: 0.85rem">
+                We map 521 facial points for a detailed facial analysis.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <h4>Unmatched personalization</h4>
+            <p class="text-muted mt-2" style="font-size: 0.85rem">
+              We consider your ethnicity, age, location, lifestyle, and budget.
+              Every glow-up plan is unique.
+            </p>
+          </div>
+          <div class="card">
+            <h4>The science of facial attractiveness</h4>
+            <p class="text-muted mt-2" style="font-size: 0.85rem">
+              Aurora analyzes your face based on more than 160+ aesthetic tests.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Reviewed by humans</h4>
+            <p class="text-muted mt-2" style="font-size: 0.85rem">
+              Every analysis is carefully reviewed by our team to ensure
+              quality, consistency, and clarity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     FAQ
+     ============================================================ -->
+    <section style="background: var(--color-bg-elev)">
+      <div class="container">
+        <div class="text-center mb-6">
+          <h2 class="display-2">
+            Frequently asked <span class="text-muted">questions</span>
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            If you have any further questions, contact us by email at
+            hello@aurora.com.
+          </p>
+        </div>
+        <div class="card">
+          <div class="stack">
+            <details
+              class="card"
+              style="
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid var(--color-border);
+                border-radius: 0;
+              "
+            >
+              <summary
+                style="cursor: pointer; font-weight: 500; padding: 8px 0"
+              >
+                What is Aurora?
+              </summary>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                Aurora is a data-driven, non-surgical facial aesthetics platform
+                that analyzes 160+ markers and builds a personalized improvement
+                protocol.
+              </p>
+            </details>
+            <details
+              class="card"
+              style="
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid var(--color-border);
+                border-radius: 0;
+              "
+            >
+              <summary
+                style="cursor: pointer; font-weight: 500; padding: 8px 0"
+              >
+                Who is this for?
+              </summary>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                Anyone curious about their facial aesthetics and looking for
+                evidence-based, non-surgical ways to improve their appearance.
+              </p>
+            </details>
+            <details
+              class="card"
+              style="
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid var(--color-border);
+                border-radius: 0;
+              "
+            >
+              <summary
+                style="cursor: pointer; font-weight: 500; padding: 8px 0"
+              >
+                What exactly will I receive?
+              </summary>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                A full biometric report, a 12-week personalized protocol, a
+                future-you visualization, and ongoing progress tracking.
+              </p>
+            </details>
+            <details
+              class="card"
+              style="
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid var(--color-border);
+                border-radius: 0;
+              "
+            >
+              <summary
+                style="cursor: pointer; font-weight: 500; padding: 8px 0"
+              >
+                How long will it take for me to receive my results?
+              </summary>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                Most reports are generated within 60 seconds of completing your
+                photo upload.
+              </p>
+            </details>
+            <details
+              class="card"
+              style="background: transparent; border: none; border-radius: 0"
+            >
+              <summary
+                style="cursor: pointer; font-weight: 500; padding: 8px 0"
+              >
+                Is this a one-time report or a continuous service?
+              </summary>
+              <p class="text-muted mt-2" style="font-size: 0.9rem">
+                Both — start with a single report, or subscribe for unlimited
+                re-analyses and lifetime tracking.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     YOUR SUPPORT SYSTEM
+     ============================================================ -->
+    <section>
+      <div class="container">
+        <div class="text-center mb-6">
+          <h2 class="display-2">
+            Your support <span class="text-muted">system</span>
+          </h2>
+          <p class="subhead mt-3" style="margin: 12px auto 0">
+            We provide ongoing support to guide you through every step of your
+            transformation journey. Our care team is here to help.
+          </p>
+        </div>
+        <div class="grid grid-3 gap-4">
+          <div class="card">
+            <h4 class="mb-3">Ask any question to our team</h4>
+            <p class="text-muted" style="font-size: 0.9rem">
+              You'll have direct access to our care team via chat, right on your
+              dashboard.
+            </p>
+          </div>
+          <div class="card">
+            <h4 class="mb-3">Get your Aurora letter</h4>
+            <p class="text-muted" style="font-size: 0.9rem">
+              You'll get a letter from our team detailing your protocol,
+              observations, and recommendations.
+            </p>
+          </div>
+          <div class="card">
+            <h4 class="mb-3">Lifetime tracking</h4>
+            <p class="text-muted" style="font-size: 0.9rem">
+              Redo an analysis anytime and track how your face has changed in
+              measurable ways.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+     CLOSING CTA + GIANT WORDMARK
+     ============================================================ -->
+    <section class="text-center">
+      <div class="container-narrow">
+        <h2 class="display-2">
+          Ready to see your <span class="text-muted">future you?</span>
+        </h2>
+        <p class="subhead mt-3" style="margin: 12px auto 0">
+          Your first analysis takes less than 4 minutes.
+        </p>
+        <a href="pages/upload.html" class="btn btn-primary btn-lg mt-5"
+          >Upload your photos</a
+        >
+      </div>
+    </section>
+
+    <section class="wordmark-section">
+      <div class="wordmark-text">AURORA</div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="js/data.js"></script>
+    <script>
+      document.getElementById("nav").innerHTML = AURORA.renderNav("home");
+      document.getElementById("footer").innerHTML = AURORA.renderFooter();
+
+      /* ---- Illustrated face SVGs (used everywhere in place of real photos) ---- */
+      const FACE_SVG = {
+        a: `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="110" rx="62" ry="82" fill="none" stroke="#5c453080" stroke-width="2"/>
+        <path d="M55 60 Q100 20 145 60" fill="none" stroke="#5c453080" stroke-width="2"/>
+        <circle cx="75" cy="105" r="4" fill="#5c4530"/>
+        <circle cx="125" cy="105" r="4" fill="#5c4530"/>
+        <path d="M70 100 Q75 94 82 100" fill="none" stroke="#5c453080" stroke-width="2"/>
+        <path d="M118 100 Q125 94 132 100" fill="none" stroke="#5c453080" stroke-width="2"/>
+        <path d="M97 115 L92 145 Q97 150 103 145" fill="none" stroke="#5c453080" stroke-width="2"/>
+        <path d="M78 168 Q100 182 122 168" fill="none" stroke="#5c4530" stroke-width="2.5"/>
+        <path d="M38 130 Q30 150 45 175" fill="none" stroke="#5c453050" stroke-width="2"/>
+        <path d="M162 130 Q170 150 155 175" fill="none" stroke="#5c453050" stroke-width="2"/>
+      </svg>`,
+        b: `<svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="faceGradB" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#8a6238" stop-opacity="0.15"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="100" cy="112" rx="64" ry="84" fill="url(#faceGradB)" stroke="#4f669070" stroke-width="1.5"/>
+        <path d="M50 65 Q100 15 150 65 Q150 40 100 32 Q50 40 50 65 Z" fill="#4f669055"/>
+        <circle cx="76" cy="108" r="3.5" fill="#334"/>
+        <circle cx="124" cy="108" r="3.5" fill="#334"/>
+        <path d="M96 118 L91 148 Q96 153 102 148" fill="none" stroke="#4f669070" stroke-width="1.5"/>
+        <path d="M76 172 Q100 188 124 172" fill="none" stroke="#334" stroke-width="2.5"/>
+        <ellipse cx="72" cy="140" rx="10" ry="6" fill="#c98a5a30"/>
+        <ellipse cx="128" cy="140" rx="10" ry="6" fill="#c98a5a30"/>
+      </svg>`,
+      };
+
+      document.querySelectorAll(".face-illust").forEach((el) => {
+        if (el.querySelector("svg")) return;
+        const tone = el.classList.contains("tone-b") ? "b" : "a";
+        el.innerHTML = FACE_SVG[tone];
+      });
+      document.getElementById("heroFaceStage").innerHTML = FACE_SVG.b;
+
+      /* ---- Draggable before/after compare sliders ---- */
+      document.querySelectorAll("[data-compare]").forEach((el) => {
+        const toneBefore = el.dataset.toneBefore || "a";
+        const toneAfter = el.dataset.toneAfter || "b";
+        const start = parseInt(el.dataset.start || "50");
+        el.innerHTML = `
+    <div class="compare-before"><div class="face-illust tone-${toneBefore}">${FACE_SVG[toneBefore]}</div><span class="compare-tag before-tag">BEFORE</span></div>
+    <div class="compare-after" style="width:${start}%"><div class="face-illust tone-${toneAfter}">${FACE_SVG[toneAfter]}</div><span class="compare-tag after-tag">PROJECTION</span></div>
+    <div class="compare-handle" style="left:${start}%"><div class="compare-handle-btn">⟷</div></div>
+  `;
+        const after = el.querySelector(".compare-after");
+        const handle = el.querySelector(".compare-handle");
+        let dragging = false;
+
+        function setPos(clientX) {
+          const rect = el.getBoundingClientRect();
+          let pct = ((clientX - rect.left) / rect.width) * 100;
+          pct = Math.max(0, Math.min(100, pct));
+          after.style.width = pct + "%";
+          handle.style.left = pct + "%";
+        }
+        el.addEventListener("mousedown", (e) => {
+          dragging = true;
+          setPos(e.clientX);
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (dragging) setPos(e.clientX);
+        });
+        window.addEventListener("mouseup", () => (dragging = false));
+        el.addEventListener(
+          "touchstart",
+          (e) => {
+            dragging = true;
+            setPos(e.touches[0].clientX);
+          },
+          { passive: true }
+        );
+        el.addEventListener(
+          "touchmove",
+          (e) => {
+            if (dragging) setPos(e.touches[0].clientX);
+          },
+          { passive: true }
+        );
+        window.addEventListener("touchend", () => (dragging = false));
+      });
+
+      /* ---- Nav: floating + dark-on-scroll ---- */
+      const navEl = document.querySelector(".nav");
+      navEl.classList.add("nav-floating");
+      window.addEventListener("scroll", () => {
+        navEl.classList.toggle("scrolled", window.scrollY > 40);
+      });
+
+      /* ---- Advisors grid (illustrated initials, no real photos) ---- */
+      const advisors = [
+        {
+          initials: "LD",
+          color: "#a97c4f",
+          name: "Dr. Lara Devgan",
+          title: "Board-certified plastic surgeon",
+        },
+        {
+          initials: "JS",
+          color: "#4f6690",
+          name: "Dr. John Shamoun",
+          title: "Six active board certifications",
+        },
+        {
+          initials: "NK",
+          color: "#2f9e63",
+          name: "Dr. Neelam Khan",
+          title: "Founder, Neely Dermatology & Aesthetics",
+        },
+        {
+          initials: "DG",
+          color: "#8a6238",
+          name: "Dr. Daniel Gould",
+          title: "Editorial Board, Aesthetic Surgery Journal",
+        },
+      ];
+      document.getElementById("advisorGrid").innerHTML = advisors
+        .map(
+          (a) => `
+  <div class="text-center">
+    <div class="advisor-avatar" style="background:linear-gradient(135deg, ${a.color}, ${a.color}cc)">${a.initials}</div>
+    <h4>${a.name}</h4>
+    <p class="text-muted mt-2" style="font-size:0.85rem">${a.title}</p>
+  </div>`
+        )
+        .join("");
+
+      /* ---- 160+ aesthetic test categories ---- */
+      const testCats = [
+        { name: "General analysis", count: 8 },
+        { name: "Eyebrows", count: 14 },
+        { name: "Eyes", count: 26 },
+        { name: "Nose", count: 17 },
+        { name: "Lips", count: 16 },
+        { name: "Cheeks", count: 13 },
+        { name: "Jaw", count: 11 },
+        { name: "Chin", count: 8 },
+        { name: "Smile", count: 13 },
+        { name: "Neck", count: 11 },
+        { name: "Ear", count: 12 },
+        { name: "Skin", count: 20 },
+      ];
+      document.getElementById("testCatList").innerHTML = testCats
+        .map(
+          (c) => `
+  <div class="test-cat-row">
+    <div class="test-cat-icon face-illust tone-a" style="height:56px"></div>
+    <div class="test-cat-name">${c.name}</div>
+    <div class="test-cat-count">${c.count} tests available</div>
+    <span class="text-muted">+</span>
+  </div>`
+        )
+        .join("");
+      document
+        .querySelectorAll("#testCatList .test-cat-icon")
+        .forEach((el) => (el.innerHTML = FACE_SVG.a));
+
+      /* ---- Animated stat counters (trigger once in view) ---- */
+      const counters = document.querySelectorAll(".stat-counter");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            io.unobserve(el);
+            const target = parseInt(el.dataset.count, 10);
+            const suffix = el.dataset.suffix || "";
+            const duration = 1400;
+            const startTime = performance.now();
+            function step(now) {
+              const p = Math.min(1, (now - startTime) / duration);
+              const val = Math.floor(target * (1 - Math.pow(1 - p, 3)));
+              el.textContent = val.toLocaleString() + suffix;
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          });
+        },
+        { threshold: 0.4 }
+      );
+      counters.forEach((c) => io.observe(c));
+    </script>
+  </body>
+</html>

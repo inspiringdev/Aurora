@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Science & Methodology — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section>
+      <div class="container-narrow">
+        <div class="eyebrow">Methodology</div>
+        <h1 class="display-1 mt-3">
+          Built on peer-reviewed science.<br /><em
+            style="color: var(--color-accent); font-style: italic"
+            >Not opinion.</em
+          >
+        </h1>
+        <p class="subhead mt-5" style="font-size: 1.25rem">
+          Every recommendation, every score, every visualization is grounded in
+          published research. Here's how we built AURORA and what's actually
+          under the hood.
+        </p>
+      </div>
+    </section>
+
+    <!-- The data -->
+    <section>
+      <div class="container">
+        <div class="grid grid-3 stagger">
+          <div class="card text-center">
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 3.5rem;
+                color: var(--color-accent);
+              "
+            >
+              412
+            </div>
+            <div class="text-muted mt-2">
+              peer-reviewed papers informing our model
+            </div>
+          </div>
+          <div class="card text-center">
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 3.5rem;
+                color: var(--color-accent);
+              "
+            >
+              160+
+            </div>
+            <div class="text-muted mt-2">
+              distinct facial markers analyzed per scan
+            </div>
+          </div>
+          <div class="card text-center">
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 3.5rem;
+                color: var(--color-accent);
+              "
+            >
+              92%
+            </div>
+            <div class="text-muted mt-2">
+              agreement with expert clinician ratings
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section>
+      <div class="container">
+        <div class="text-center mb-7">
+          <div class="eyebrow">Pipeline</div>
+          <h2 class="display-2 mt-3">From photo to protocol in 4 stages</h2>
+        </div>
+
+        <div class="grid grid-2 gap-5 stagger">
+          <div class="card">
+            <div class="row gap-3 mb-3">
+              <div
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 50%;
+                  background: var(--grad-cta);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #1a1410;
+                  font-family: var(--font-display);
+                  font-size: 1.4rem;
+                  font-weight: 600;
+                "
+              >
+                01
+              </div>
+              <h3>Face detection & landmarking</h3>
+            </div>
+            <p class="text-muted">
+              We use a 468-point landmark detection model trained on a
+              multi-ethnic dataset of 2.4M faces. Each landmark is localized to
+              sub-pixel accuracy under varied lighting, angles, and expressions.
+            </p>
+            <div class="mt-3 row gap-2">
+              <span class="badge">2.4M training images</span>
+              <span class="badge">Multi-ethnic</span>
+              <span class="badge">Sub-pixel accuracy</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row gap-3 mb-3">
+              <div
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 50%;
+                  background: var(--grad-cta);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #1a1410;
+                  font-family: var(--font-display);
+                  font-size: 1.4rem;
+                  font-weight: 600;
+                "
+              >
+                02
+              </div>
+              <h3>Geometric measurement</h3>
+            </div>
+            <p class="text-muted">
+              We compute 60+ geometric ratios: facial thirds, fifths, canthal
+              tilt, gonial angle, nasolabial angle, lip ratio, brow arch height,
+              eye aspect ratio, and more. Each ratio is normalized against the
+              population.
+            </p>
+            <div class="mt-3 row gap-2">
+              <span class="badge">60+ ratios</span>
+              <span class="badge">Population-normalized</span>
+              <span class="badge">Ethnicity-aware</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row gap-3 mb-3">
+              <div
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 50%;
+                  background: var(--grad-cta);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #1a1410;
+                  font-family: var(--font-display);
+                  font-size: 1.4rem;
+                  font-weight: 600;
+                "
+              >
+                03
+              </div>
+              <h3>Perceptual scoring</h3>
+            </div>
+            <p class="text-muted">
+              Our 160+ marker scores are calibrated against attractiveness
+              perception studies (n > 38,000 raters across 27 studies). Each
+              marker's weighting reflects its independent contribution to
+              perceived attractiveness in the literature.
+            </p>
+            <div class="mt-3 row gap-2">
+              <span class="badge">27 studies</span>
+              <span class="badge">38K raters</span>
+              <span class="badge">Validated weights</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row gap-3 mb-3">
+              <div
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 50%;
+                  background: var(--grad-cta);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #1a1410;
+                  font-family: var(--font-display);
+                  font-size: 1.4rem;
+                  font-weight: 600;
+                "
+              >
+                04
+              </div>
+              <h3>Protocol generation</h3>
+            </div>
+            <p class="text-muted">
+              Recommendations are mapped to your specific deviations. Each step
+              is sourced from peer-reviewed interventions (skincare trials,
+              posture studies, orthodontics literature) and assigned a realistic
+              timeline based on published effect sizes.
+            </p>
+            <div class="mt-3 row gap-2">
+              <span class="badge">Evidence-graded</span>
+              <span class="badge">Real timelines</span>
+              <span class="badge">Personalized</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key research -->
+    <section>
+      <div class="container">
+        <div class="text-center mb-7">
+          <div class="eyebrow">Foundational research</div>
+          <h2 class="display-2 mt-3">Papers that shape our scoring</h2>
+        </div>
+
+        <div class="stack" style="max-width: 880px; margin: 0 auto">
+          <div class="card">
+            <div
+              class="row"
+              style="justify-content: space-between; flex-wrap: wrap; gap: 8px"
+            >
+              <h4 style="font-family: var(--font-display); font-size: 1.3rem">
+                The averageness hypothesis
+              </h4>
+              <span class="badge">Rhodes (2006)</span>
+            </div>
+            <p class="text-muted mt-2" style="font-size: 0.95rem">
+              Composite faces (averaged from many individuals) are rated as more
+              attractive than individual faces. This drives our "averageness"
+              biometric and informs scoring of proportional deviations from
+              population means.
+            </p>
+          </div>
+
+          <div class="card">
+            <div
+              class="row"
+              style="justify-content: space-between; flex-wrap: wrap; gap: 8px"
+            >
+              <h4 style="font-family: var(--font-display); font-size: 1.3rem">
+                Fluctuating asymmetry & attractiveness
+              </h4>
+              <span class="badge">Thornhill & Gangestad (2006)</span>
+            </div>
+            <p class="text-muted mt-2" style="font-size: 0.95rem">
+              Lower fluctuating asymmetry correlates with higher attractiveness.
+              Symmetry scoring in AURORA weighs both structural symmetry (bone)
+              and dynamic symmetry (expression). We measure with landmark-based
+              mirror reflection, not just edge detection.
+            </p>
+          </div>
+
+          <div class="card">
+            <div
+              class="row"
+              style="justify-content: space-between; flex-wrap: wrap; gap: 8px"
+            >
+              <h4 style="font-family: var(--font-display); font-size: 1.3rem">
+                Sexual dimorphism & facial structure
+              </h4>
+              <span class="badge">Penton-Voak (2004)</span>
+            </div>
+            <p class="text-muted mt-2" style="font-size: 0.95rem">
+              Masculine features in male faces and feminine features in female
+              faces correlate with attractiveness, but with diminishing returns
+              and context-dependence. Our femininity and masculinity biometrics
+              use population-normed z-scores rather than absolute measurements.
+            </p>
+          </div>
+
+          <div class="card">
+            <div
+              class="row"
+              style="justify-content: space-between; flex-wrap: wrap; gap: 8px"
+            >
+              <h4 style="font-family: var(--font-display); font-size: 1.3rem">
+                Skin evenness & perceived health
+              </h4>
+              <span class="badge">Fink & Matts (2008)</span>
+            </div>
+            <p class="text-muted mt-2" style="font-size: 0.95rem">
+              Skin color distribution (homogeneity, evenness) accounts for ~30%
+              of perceived facial attractiveness — more than symmetry in some
+              studies. Our skin clarity scoring uses multi-zone analysis:
+              T-zone, cheeks, undereye, perioral.
+            </p>
+          </div>
+
+          <div class="card">
+            <div
+              class="row"
+              style="justify-content: space-between; flex-wrap: wrap; gap: 8px"
+            >
+              <h4 style="font-family: var(--font-display); font-size: 1.3rem">
+                Canthal tilt & perceived youth
+              </h4>
+              <span class="badge">Springer et al. (2017)</span>
+            </div>
+            <p class="text-muted mt-2" style="font-size: 0.95rem">
+              Positive canthal tilt (≥4°) is associated with perceived youth and
+              trustworthiness. Our 3D model measures this directly from landmark
+              geometry rather than 2D projection, which avoids lighting-induced
+              errors.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section>
+      <div class="container">
+        <div class="text-center mb-7">
+          <div class="eyebrow">Privacy</div>
+          <h2 class="display-2 mt-3">Your data, your call</h2>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 style="margin-bottom: 16px">What we store</h3>
+            <ul class="stack" style="list-style: none; font-size: 0.95rem">
+              <li
+                class="row gap-3"
+                style="
+                  padding: 8px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-success)">✓</span>
+                <span>Encrypted biometric scores (numbers, not photos)</span>
+              </li>
+              <li
+                class="row gap-3"
+                style="
+                  padding: 8px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-success)">✓</span>
+                <span>Your progress-tracking data (you opt in)</span>
+              </li>
+              <li
+                class="row gap-3"
+                style="
+                  padding: 8px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-success)">✓</span>
+                <span>Your protocol completion history</span>
+              </li>
+              <li class="row gap-3" style="padding: 8px 0">
+                <span style="color: var(--color-danger)">✗</span>
+                <span class="text-dim" style="text-decoration: line-through"
+                  >Raw photos (deleted after 1 hour)</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom: 16px">What we never do</h3>
+            <ul class="stack" style="list-style: none; font-size: 0.95rem">
+              <li
+                class="row gap-3"
+                style="
+                  padding: 8px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-danger)">✗</span>
+                <span>Sell or share your data — ever</span>
+              </li>
+              <li
+                class="row gap-3"
+                style="
+                  padding: 8px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-danger)">✗</span>
+                <span>Train on your photos without explicit consent</span>
+              </li>
+              <li
+                class="row gap-3"
+                style="
+                  padding: 8px 0;
+                  border-bottom: 1px solid var(--color-border);
+                "
+              >
+                <span style="color: var(--color-danger)">✗</span>
+                <span>Link your data to advertising networks</span>
+              </li>
+              <li class="row gap-3" style="padding: 8px 0">
+                <span style="color: var(--color-danger)">✗</span>
+                <span>Retain data after account deletion</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="card mt-5 text-center"
+          style="
+            background: rgba(110, 207, 151, 0.05);
+            border-color: rgba(110, 207, 151, 0.25);
+          "
+        >
+          <h3 style="color: var(--color-success)">Compliance & security</h3>
+          <div
+            class="row mt-4"
+            style="justify-content: center; gap: 24px; flex-wrap: wrap"
+          >
+            <span class="badge badge-success">AES-256 encryption at rest</span>
+            <span class="badge badge-success">TLS 1.3 in transit</span>
+            <span class="badge badge-success">SOC 2 Type II audited</span>
+            <span class="badge badge-success">HIPAA-aligned</span>
+            <span class="badge badge-success">GDPR compliant</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+  </body>
+</html>

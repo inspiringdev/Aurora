@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="padding-top: 32px">
+      <div class="container">
+        <div
+          class="row"
+          style="justify-content: space-between; flex-wrap: wrap; gap: 16px"
+        >
+          <div>
+            <div class="eyebrow">Your analysis</div>
+            <h1 class="headline mt-3" style="margin-bottom: 4px">
+              Welcome back
+            </h1>
+            <p class="text-muted">
+              Report generated <span id="reportDate"></span> · Report ID
+              <span id="reportId" class="text-mono"></span>
+            </p>
+          </div>
+          <div class="row gap-3">
+            <button class="btn btn-ghost btn-sm" onclick="window.print()">
+              ⤓ Download PDF
+            </button>
+            <a href="protocol.html" class="btn btn-primary btn-sm"
+              >View protocol →</a
+            >
+          </div>
+        </div>
+
+        <div class="dash-layout">
+          <!-- Sidebar -->
+          <aside class="dash-sidebar">
+            <div
+              class="text-muted"
+              style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                padding: 0 16px 8px;
+              "
+            >
+              Navigate
+            </div>
+            <ul class="dash-nav">
+              <li><a href="dashboard.html" class="active">Overview</a></li>
+              <li><a href="analysis.html">Marker analysis</a></li>
+              <li><a href="protocol.html">Protocol</a></li>
+              <li><a href="3d-viewer.html">3D viewer</a></li>
+              <li><a href="aging.html">Aging simulator</a></li>
+              <li><a href="lighting.html">Lighting engine</a></li>
+              <li><a href="community.html">Community</a></li>
+              <li><a href="coach.html">AI Coach</a></li>
+              <li><a href="voice.html">Voice & video</a></li>
+            </ul>
+            <div class="divider"></div>
+            <div style="padding: 0 8px">
+              <div class="eyebrow mb-2">Subscription</div>
+              <div class="row" style="justify-content: space-between">
+                <span class="text-muted" style="font-size: 0.85rem"
+                  >Annual · Active</span
+                >
+                <span class="badge badge-success">Member</span>
+              </div>
+              <div class="text-muted mt-2" style="font-size: 0.8rem">
+                Next re-analysis: <span class="text-accent">12 weeks</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main content -->
+          <main>
+            <!-- Top row: Overall score + biometrics gauges -->
+            <div class="grid grid-3 mb-5 stagger">
+              <div class="card text-center">
+                <div class="eyebrow mb-3">Overall attractiveness score</div>
+                <div class="gauge" id="overallGauge"></div>
+                <div class="gauge-label">
+                  <div class="gauge-value" id="overallValue">--</div>
+                  <div class="gauge-text">/ 100</div>
+                </div>
+                <div class="row mt-3" style="justify-content: center; gap: 8px">
+                  <span class="badge badge-success">+12 from baseline</span>
+                </div>
+              </div>
+
+              <div class="card text-center">
+                <div class="eyebrow mb-3">Symmetry</div>
+                <div class="gauge" id="symmetryGauge"></div>
+                <div class="gauge-label">
+                  <div class="gauge-value" id="symmetryValue">--</div>
+                  <div class="gauge-text">Top 14%</div>
+                </div>
+              </div>
+
+              <div class="card text-center">
+                <div class="eyebrow mb-3">Skin clarity</div>
+                <div class="gauge" id="skinGauge"></div>
+                <div class="gauge-label">
+                  <div class="gauge-value" id="skinValue">--</div>
+                  <div class="gauge-text">Top 38%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metric tiles -->
+            <div class="grid grid-4 mb-5 stagger">
+              <div class="metric">
+                <div class="metric-label">Visual age</div>
+                <div class="metric-value" id="visualAge">--</div>
+                <div class="metric-delta up">−3.2 yrs vs. chronological</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Femininity</div>
+                <div class="metric-value" id="femVal">--</div>
+                <div class="metric-delta neutral">Balanced</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Averageness</div>
+                <div class="metric-value" id="avgVal">--</div>
+                <div class="metric-delta up">High</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Cheek activation</div>
+                <div class="metric-value" id="cheekVal">--</div>
+                <div class="metric-delta neutral">Mid-range</div>
+              </div>
+            </div>
+
+            <!-- Before/After -->
+            <div class="card mb-5">
+              <div
+                class="row"
+                style="justify-content: space-between; margin-bottom: 24px"
+              >
+                <div>
+                  <div class="eyebrow">Future you</div>
+                  <h3 style="margin-top: 4px">8-week projection</h3>
+                </div>
+                <a href="3d-viewer.html" class="btn btn-ghost btn-sm"
+                  >Open 3D viewer →</a
+                >
+              </div>
+              <div class="compare-images">
+                <div class="img-card">
+                  <div class="img-card-label">Today</div>
+                  <div style="text-align: center">
+                    <div style="font-size: 4rem; margin-bottom: 8px">👤</div>
+                    <div class="text-muted" style="font-size: 0.85rem">
+                      Current state
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="img-card"
+                  style="background: linear-gradient(135deg, #e8dcc8, #d8c4a8)"
+                >
+                  <div
+                    class="img-card-label"
+                    style="background: var(--grad-cta); color: #1a1410"
+                  >
+                    Week 8
+                  </div>
+                  <div style="text-align: center">
+                    <div style="font-size: 4rem; margin-bottom: 8px">✨</div>
+                    <div class="text-muted" style="font-size: 0.85rem">
+                      Projected optimization
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-3 gap-3 mt-3" style="font-size: 0.9rem">
+                <div>
+                  <span class="text-muted">Perceived attractiveness</span>
+                  <div>
+                    <strong style="color: var(--color-success)">+18%</strong>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-muted">Perceived trustworthiness</span>
+                  <div>
+                    <strong style="color: var(--color-success)">+11%</strong>
+                  </div>
+                </div>
+                <div>
+                  <span class="text-muted">Perceived approachability</span>
+                  <div>
+                    <strong style="color: var(--color-success)">+9%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category scores + Radar -->
+            <div
+              class="grid grid-2 mb-5"
+              style="grid-template-columns: 1fr 1fr; gap: 24px"
+            >
+              <div class="card">
+                <h3 style="margin-bottom: 16px">Category scores</h3>
+                <div id="categoryList" class="stack"></div>
+              </div>
+              <div class="card">
+                <h3 style="margin-bottom: 16px">Biometric radar</h3>
+                <div style="position: relative; height: 340px">
+                  <canvas id="radarChart"></canvas>
+                </div>
+                <div
+                  class="row mt-3"
+                  style="justify-content: space-between; font-size: 0.85rem"
+                >
+                  <span class="text-muted">You</span>
+                  <span class="text-muted">Ideal</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress chart -->
+            <div class="card mb-5">
+              <div
+                class="row"
+                style="justify-content: space-between; margin-bottom: 24px"
+              >
+                <div>
+                  <div class="eyebrow">Progress over time</div>
+                  <h3 style="margin-top: 4px">Score trajectory</h3>
+                </div>
+                <div class="row gap-2">
+                  <span class="badge">Week 1</span>
+                  <span class="badge">Week 4</span>
+                  <span class="badge badge-success">Week 8 (now)</span>
+                </div>
+              </div>
+              <div style="position: relative; height: 240px">
+                <canvas id="progressChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Top recommendations preview -->
+            <div class="card">
+              <div
+                class="row"
+                style="justify-content: space-between; margin-bottom: 16px"
+              >
+                <div>
+                  <div class="eyebrow">Top 3 priority actions</div>
+                  <h3 style="margin-top: 4px">Where to focus first</h3>
+                </div>
+                <a href="protocol.html" class="btn btn-ghost btn-sm"
+                  >Full protocol →</a
+                >
+              </div>
+              <div class="stack" id="topActions"></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+      const a = AURORA.ensureAnalysis();
+      document.getElementById("reportDate").textContent = new Date(
+        a.createdAt
+      ).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      });
+      document.getElementById("reportId").textContent = a.id;
+
+      // Overall gauge
+      document.getElementById("overallGauge").innerHTML = AURORA.gauge(
+        a.overall
+      );
+      document.getElementById("overallValue").textContent = a.overall;
+
+      document.getElementById("symmetryGauge").innerHTML = AURORA.gauge(
+        a.biometrics.symmetry
+      );
+      document.getElementById("symmetryValue").textContent =
+        a.biometrics.symmetry + "%";
+
+      document.getElementById("skinGauge").innerHTML = AURORA.gauge(
+        a.biometrics.skinClarity
+      );
+      document.getElementById("skinValue").textContent =
+        a.biometrics.skinClarity + "%";
+
+      // Metric tiles
+      document.getElementById("visualAge").textContent = a.biometrics.visualAge;
+      document.getElementById("femVal").textContent =
+        a.biometrics.femininity + "%";
+      document.getElementById("avgVal").textContent =
+        a.biometrics.averageness + "%";
+      document.getElementById("cheekVal").textContent =
+        a.biometrics.cheekActivation + "%";
+
+      // Category list
+      const catList = document.getElementById("categoryList");
+      Object.entries(a.categories).forEach(([id, c]) => {
+        const row = document.createElement("div");
+        row.className = "test-row";
+        row.style.gridTemplateColumns = "1fr 2fr auto";
+        row.style.padding = "12px 0";
+        row.innerHTML = `
+    <div>
+      <div style="font-weight:500">${c.label}</div>
+      <div class="text-muted" style="font-size:0.8rem">${c.items.length} tests</div>
+    </div>
+    <div class="test-bar">
+      <div class="test-bar-fill" style="width:${c.avg}%"></div>
+    </div>
+    <div class="test-score"><strong>${c.avg}</strong>/100</div>
+  `;
+        catList.appendChild(row);
+      });
+
+      // Radar chart
+      const radarCtx = document.getElementById("radarChart").getContext("2d");
+      new Chart(radarCtx, {
+        type: "radar",
+        data: {
+          labels: [
+            "Symmetry",
+            "Averageness",
+            "Skin",
+            "Jaw",
+            "Eyes",
+            "Lips",
+            "Brow",
+            "Cheek",
+          ],
+          datasets: [
+            {
+              label: "You",
+              data: [
+                a.biometrics.symmetry,
+                a.biometrics.averageness,
+                a.biometrics.skinClarity,
+                a.biometrics.jawDefinition,
+                a.biometrics.eyeAppeal,
+                a.biometrics.lipFullness,
+                a.categories.brows.avg,
+                a.biometrics.cheekActivation,
+              ],
+              backgroundColor: "rgba(200, 162, 122, 0.18)",
+              borderColor: "#c8a27a",
+              borderWidth: 2,
+              pointBackgroundColor: "#c8a27a",
+              pointRadius: 4,
+            },
+            {
+              label: "Ideal",
+              data: [92, 88, 90, 85, 90, 86, 88, 84],
+              backgroundColor: "rgba(122, 143, 184, 0.08)",
+              borderColor: "rgba(122, 143, 184, 0.5)",
+              borderWidth: 1.5,
+              borderDash: [4, 4],
+              pointRadius: 0,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            r: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { display: false, stepSize: 25 },
+              grid: { color: "rgba(20, 16, 10, 0.06)" },
+              angleLines: { color: "rgba(20, 16, 10, 0.08)" },
+              pointLabels: { color: "#a0a0b0", font: { size: 11 } },
+            },
+          },
+        },
+      });
+
+      // Progress chart
+      const progCtx = document.getElementById("progressChart").getContext("2d");
+      new Chart(progCtx, {
+        type: "line",
+        data: {
+          labels: [
+            "Baseline",
+            "Week 1",
+            "Week 2",
+            "Week 4",
+            "Week 6",
+            "Week 8",
+          ],
+          datasets: [
+            {
+              label: "Overall score",
+              data: [
+                a.overall - 12,
+                a.overall - 8,
+                a.overall - 5,
+                a.overall - 3,
+                a.overall - 1,
+                a.overall,
+              ],
+              borderColor: "#c8a27a",
+              backgroundColor: "rgba(200, 162, 122, 0.15)",
+              borderWidth: 2.5,
+              fill: true,
+              tension: 0.4,
+              pointBackgroundColor: "#c8a27a",
+              pointRadius: 5,
+              pointHoverRadius: 7,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              beginAtZero: false,
+              grid: { color: "rgba(20, 16, 10, 0.06)" },
+              ticks: { color: "#6e6e80" },
+            },
+            x: { grid: { display: false }, ticks: { color: "#6e6e80" } },
+          },
+        },
+      });
+
+      // Top 3 actions
+      const actions = AURORA.protocolLibrary.slice(0, 3);
+      const actionsEl = document.getElementById("topActions");
+      actions.forEach((act, i) => {
+        const item = document.createElement("div");
+        item.className = "protocol-item";
+        item.innerHTML = `
+    <div class="protocol-check" onclick="this.classList.toggle('checked')"></div>
+    <div>
+      <div class="protocol-name" style="font-weight:500">${act.title}</div>
+      <div class="text-muted" style="font-size:0.85rem;margin-top:4px">${act.week} · ${act.steps.length} steps</div>
+    </div>
+    <span class="protocol-tag tag-${act.method}">${act.method}</span>
+  `;
+        actionsEl.appendChild(item);
+      });
+    </script>
+  </body>
+</html>

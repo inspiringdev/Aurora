@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Photos — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section>
+      <div class="container-narrow">
+        <div class="text-center mb-7">
+          <div class="eyebrow">Step 1 of 3</div>
+          <h1 class="headline mt-3">Upload 6 clear photos</h1>
+          <p class="subhead mt-3">
+            A few well-lit, neutral-expression photos are all we need. No
+            filters, no makeup contouring, no special equipment. Your phone is
+            fine.
+          </p>
+        </div>
+
+        <!-- Step indicator -->
+        <div class="row mb-6" style="justify-content: center; gap: 8px">
+          <div
+            style="
+              height: 4px;
+              width: 60px;
+              border-radius: 999px;
+              background: var(--color-accent);
+            "
+          ></div>
+          <div
+            style="
+              height: 4px;
+              width: 60px;
+              border-radius: 999px;
+              background: var(--color-border-strong);
+            "
+          ></div>
+          <div
+            style="
+              height: 4px;
+              width: 60px;
+              border-radius: 999px;
+              background: var(--color-border-strong);
+            "
+          ></div>
+        </div>
+
+        <!-- Photo requirements -->
+        <div class="card mb-5">
+          <h3 style="margin-bottom: 16px">Photo requirements</h3>
+          <div class="grid grid-3 gap-3" style="font-size: 0.9rem">
+            <div class="stack gap-2">
+              <div class="text-accent">📐 Framing</div>
+              <p class="text-muted">
+                Head and shoulders visible. Hair pulled back from face.
+              </p>
+            </div>
+            <div class="stack gap-2">
+              <div class="text-accent">💡 Lighting</div>
+              <p class="text-muted">
+                Even, natural light. Avoid harsh shadows or backlight.
+              </p>
+            </div>
+            <div class="stack gap-2">
+              <div class="text-accent">😐 Expression</div>
+              <p class="text-muted">
+                Neutral face, mouth closed, eyes open and looking at camera.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload slots -->
+        <div class="upload-grid" id="uploadGrid">
+          <div class="upload-slot" data-slot="0" data-label="Front">
+            <div class="slot-number">01 · Front</div>
+            <div class="upload-prompt" style="text-align: center">
+              <div
+                style="
+                  font-size: 2rem;
+                  color: var(--color-text-dim);
+                  margin-bottom: 8px;
+                "
+              >
+                +
+              </div>
+              <div style="font-weight: 500">Front facing</div>
+              <div style="font-size: 0.8rem; color: var(--color-text-dim)">
+                Click or drop photo
+              </div>
+            </div>
+            <button class="slot-remove" onclick="removePhoto(event, 0)">
+              ×
+            </button>
+            <input
+              type="file"
+              accept="image/*"
+              style="display: none"
+              data-input="0"
+            />
+          </div>
+          <div class="upload-slot" data-slot="1" data-label="Right profile">
+            <div class="slot-number">02 · Right</div>
+            <div class="upload-prompt" style="text-align: center">
+              <div
+                style="
+                  font-size: 2rem;
+                  color: var(--color-text-dim);
+                  margin-bottom: 8px;
+                "
+              >
+                +
+              </div>
+              <div style="font-weight: 500">Right profile</div>
+              <div style="font-size: 0.8rem; color: var(--color-text-dim)">
+                Click or drop photo
+              </div>
+            </div>
+            <button class="slot-remove" onclick="removePhoto(event, 1)">
+              ×
+            </button>
+            <input
+              type="file"
+              accept="image/*"
+              style="display: none"
+              data-input="1"
+            />
+          </div>
+          <div class="upload-slot" data-slot="2" data-label="Left profile">
+            <div class="slot-number">03 · Left</div>
+            <div class="upload-prompt" style="text-align: center">
+              <div
+                style="
+                  font-size: 2rem;
+                  color: var(--color-text-dim);
+                  margin-bottom: 8px;
+                "
+              >
+                +
+              </div>
+              <div style="font-weight: 500">Left profile</div>
+              <div style="font-size: 0.8rem; color: var(--color-text-dim)">
+                Click or drop photo
+              </div>
+            </div>
+            <button class="slot-remove" onclick="removePhoto(event, 2)">
+              ×
+            </button>
+            <input
+              type="file"
+              accept="image/*"
+              style="display: none"
+              data-input="2"
+            />
+          </div>
+          <div class="upload-slot" data-slot="3" data-label="Right quarter">
+            <div class="slot-number">04 · 3/4 R</div>
+            <div class="upload-prompt" style="text-align: center">
+              <div
+                style="
+                  font-size: 2rem;
+                  color: var(--color-text-dim);
+                  margin-bottom: 8px;
+                "
+              >
+                +
+              </div>
+              <div style="font-weight: 500">Right 3/4</div>
+              <div style="font-size: 0.8rem; color: var(--color-text-dim)">
+                Click or drop photo
+              </div>
+            </div>
+            <button class="slot-remove" onclick="removePhoto(event, 3)">
+              ×
+            </button>
+            <input
+              type="file"
+              accept="image/*"
+              style="display: none"
+              data-input="3"
+            />
+          </div>
+          <div class="upload-slot" data-slot="4" data-label="Left quarter">
+            <div class="slot-number">05 · 3/4 L</div>
+            <div class="upload-prompt" style="text-align: center">
+              <div
+                style="
+                  font-size: 2rem;
+                  color: var(--color-text-dim);
+                  margin-bottom: 8px;
+                "
+              >
+                +
+              </div>
+              <div style="font-weight: 500">Left 3/4</div>
+              <div style="font-size: 0.8rem; color: var(--color-text-dim)">
+                Click or drop photo
+              </div>
+            </div>
+            <button class="slot-remove" onclick="removePhoto(event, 4)">
+              ×
+            </button>
+            <input
+              type="file"
+              accept="image/*"
+              style="display: none"
+              data-input="4"
+            />
+          </div>
+          <div class="upload-slot" data-slot="5" data-label="Smile">
+            <div class="slot-number">06 · Smile</div>
+            <div class="upload-prompt" style="text-align: center">
+              <div
+                style="
+                  font-size: 2rem;
+                  color: var(--color-text-dim);
+                  margin-bottom: 8px;
+                "
+              >
+                +
+              </div>
+              <div style="font-weight: 500">Smiling</div>
+              <div style="font-size: 0.8rem; color: var(--color-text-dim)">
+                Natural smile
+              </div>
+            </div>
+            <button class="slot-remove" onclick="removePhoto(event, 5)">
+              ×
+            </button>
+            <input
+              type="file"
+              accept="image/*"
+              style="display: none"
+              data-input="5"
+            />
+          </div>
+        </div>
+
+        <!-- Or use demo data -->
+        <div
+          class="card text-center"
+          style="
+            background: rgba(122, 143, 184, 0.06);
+            border-color: rgba(122, 143, 184, 0.2);
+          "
+        >
+          <h4>Just exploring?</h4>
+          <p class="text-muted" style="margin: 8px 0 16px; font-size: 0.9rem">
+            Skip the uploads and explore the platform with our demo dataset. All
+            features work with placeholder data so you can see exactly what your
+            report will look like.
+          </p>
+          <button class="btn btn-ghost" onclick="useDemo()">
+            Use demo data →
+          </button>
+        </div>
+
+        <!-- Continue button -->
+        <div class="text-center mt-6">
+          <button
+            class="btn btn-primary btn-lg"
+            id="continueBtn"
+            onclick="continueToAnalysis()"
+            disabled
+          >
+            Continue to review
+          </button>
+          <div
+            id="uploadProgress"
+            class="mt-3 text-muted"
+            style="font-size: 0.9rem"
+          >
+            0 of 6 photos uploaded
+          </div>
+        </div>
+
+        <!-- Privacy -->
+        <div
+          class="card mt-6"
+          style="
+            background: rgba(110, 207, 151, 0.05);
+            border-color: rgba(110, 207, 151, 0.2);
+          "
+        >
+          <div class="row gap-3">
+            <div style="color: var(--color-success)">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h4 style="color: var(--color-success)">Your photos are yours</h4>
+              <p class="text-muted" style="font-size: 0.9rem; margin-top: 4px">
+                End-to-end encrypted with AES-256. We never sell, share, or use
+                your images for training without explicit consent. Delete your
+                account and every byte is purged within 24 hours.
+                <a href="#" class="text-accent"
+                  >Read our privacy commitments →</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+      const photos = AURORA.store.get("photos", {});
+
+      // Wire up slots
+      document.querySelectorAll(".upload-slot").forEach((slot) => {
+        const idx = parseInt(slot.dataset.slot);
+        const input = slot.querySelector(`[data-input="${idx}"]`);
+
+        slot.addEventListener("click", (e) => {
+          if (e.target.classList.contains("slot-remove")) return;
+          input.click();
+        });
+
+        input.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            photos[idx] = { data: ev.target.result, label: slot.dataset.label };
+            AURORA.store.set("photos", photos);
+            const preview = document.createElement("div");
+            preview.className = "preview";
+            preview.style.backgroundImage = `url(${ev.target.result})`;
+            slot.appendChild(preview);
+            slot.classList.add("has-file");
+            updateProgress();
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Drag-drop
+        slot.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          slot.style.borderColor = "var(--color-accent)";
+        });
+        slot.addEventListener("dragleave", (e) => {
+          slot.style.borderColor = "";
+        });
+        slot.addEventListener("drop", (e) => {
+          e.preventDefault();
+          slot.style.borderColor = "";
+          const file = e.dataTransfer.files[0];
+          if (!file || !file.type.startsWith("image/")) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            photos[idx] = { data: ev.target.result, label: slot.dataset.label };
+            AURORA.store.set("photos", photos);
+            const preview = document.createElement("div");
+            preview.className = "preview";
+            preview.style.backgroundImage = `url(${ev.target.result})`;
+            slot.appendChild(preview);
+            slot.classList.add("has-file");
+            updateProgress();
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // Hydrate from existing photos
+      Object.entries(photos).forEach(([idx, p]) => {
+        const slot = document.querySelector(`[data-slot="${idx}"]`);
+        if (!slot) return;
+        const preview = document.createElement("div");
+        preview.className = "preview";
+        preview.style.backgroundImage = `url(${p.data})`;
+        slot.appendChild(preview);
+        slot.classList.add("has-file");
+      });
+      updateProgress();
+
+      function removePhoto(e, idx) {
+        e.stopPropagation();
+        delete photos[idx];
+        AURORA.store.set("photos", photos);
+        const slot = document.querySelector(`[data-slot="${idx}"]`);
+        const preview = slot.querySelector(".preview");
+        if (preview) preview.remove();
+        slot.classList.remove("has-file");
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const count = Object.keys(photos).length;
+        document.getElementById(
+          "uploadProgress"
+        ).textContent = `${count} of 6 photos uploaded`;
+        document.getElementById("continueBtn").disabled = count < 3;
+        document.getElementById("continueBtn").textContent =
+          count < 3
+            ? `Upload ${3 - count} more photo${count === 2 ? "" : "s"}`
+            : count < 6
+            ? `Continue with ${count}/6 photos`
+            : "Continue to review";
+      }
+
+      function continueToAnalysis() {
+        AURORA.store.set("photos", photos);
+        window.location.href = "review.html";
+      }
+
+      function useDemo() {
+        AURORA.store.del("photos");
+        AURORA.ensureAnalysis();
+        window.location.href = "analyzing.html?demo=1";
+      }
+    </script>
+  </body>
+</html>

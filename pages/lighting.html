@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lighting Engine — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="padding-top: 32px">
+      <div class="container">
+        <div
+          class="row"
+          style="
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+          "
+        >
+          <div>
+            <div class="eyebrow">Novel feature</div>
+            <h1 class="headline mt-3">The lighting engine</h1>
+            <p class="text-muted">
+              See how your face reads under different lighting conditions — and
+              learn which styling choices optimize each environment.
+            </p>
+          </div>
+          <div class="row gap-3">
+            <a href="3d-viewer.html" class="btn btn-ghost btn-sm"
+              >3D viewer →</a
+            >
+            <a href="aging.html" class="btn btn-ghost btn-sm">Aging →</a>
+          </div>
+        </div>
+
+        <!-- Big preview -->
+        <div class="card mb-5" style="overflow: hidden">
+          <div
+            style="
+              position: relative;
+              height: 520px;
+              border-radius: var(--r-md);
+              overflow: hidden;
+            "
+            id="previewStage"
+          >
+            <div
+              id="faceCanvas"
+              style="width: 100%; height: 100%; position: relative"
+            ></div>
+            <div
+              class="row"
+              style="
+                position: absolute;
+                top: 20px;
+                left: 20px;
+                right: 20px;
+                justify-content: space-between;
+              "
+            >
+              <span
+                class="badge"
+                style="
+                  background: rgba(255, 255, 255, 0.85);
+                  backdrop-filter: blur(10px);
+                "
+                id="lightingNameBadge"
+                >--</span
+              >
+              <div class="row gap-2">
+                <span
+                  class="badge"
+                  style="
+                    background: rgba(255, 255, 255, 0.85);
+                    backdrop-filter: blur(10px);
+                  "
+                  >Color temp:
+                  <strong id="tempDisplay" class="ml-2">--</strong></span
+                >
+                <span
+                  class="badge"
+                  style="
+                    background: rgba(255, 255, 255, 0.85);
+                    backdrop-filter: blur(10px);
+                  "
+                  >Lux: <strong id="luxDisplay" class="ml-2">--</strong></span
+                >
+              </div>
+            </div>
+            <!-- Bottom info bar -->
+            <div
+              style="
+                position: absolute;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                background: rgba(255, 255, 255, 0.85);
+                backdrop-filter: blur(20px);
+                border-radius: var(--r-md);
+                padding: 16px 24px;
+              "
+            >
+              <div class="row" style="justify-content: space-between">
+                <div>
+                  <div
+                    class="eyebrow"
+                    style="color: var(--color-accent)"
+                    id="envLabel"
+                  >
+                    --
+                  </div>
+                  <h3 style="margin-top: 4px" id="envTitle">--</h3>
+                </div>
+                <div class="row gap-3">
+                  <div style="text-align: right">
+                    <div class="text-muted" style="font-size: 0.75rem">
+                      Perceived attractiveness
+                    </div>
+                    <div
+                      style="
+                        font-family: var(--font-display);
+                        font-size: 1.8rem;
+                      "
+                      id="attrScore"
+                    >
+                      --
+                    </div>
+                  </div>
+                  <div style="text-align: right">
+                    <div class="text-muted" style="font-size: 0.75rem">
+                      Shadows detected
+                    </div>
+                    <div
+                      style="
+                        font-family: var(--font-display);
+                        font-size: 1.8rem;
+                      "
+                      id="shadowScore"
+                    >
+                      --
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lighting grid -->
+        <div class="mb-5">
+          <h3 style="margin-bottom: 8px">Lighting environments</h3>
+          <p class="text-muted mb-3">
+            Click any tile to preview your face under that lighting.
+          </p>
+          <div class="lighting-grid" id="lightingGrid"></div>
+        </div>
+
+        <!-- Recommendations per lighting -->
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 style="margin-bottom: 16px">
+              Styling recommendations for
+              <span id="recEnvName" class="text-accent">--</span>
+            </h3>
+            <ul class="stack" style="list-style: none" id="recList"></ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom: 16px">
+              What works against you in
+              <span id="recEnvName2" class="text-accent">--</span>
+            </h3>
+            <ul class="stack" style="list-style: none" id="badList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <style>
+      .light-tile {
+        position: relative;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+      }
+      .light-tile:hover {
+        transform: translateY(-3px);
+      }
+      .light-tile.active {
+        box-shadow: 0 0 30px var(--color-accent);
+        border-color: var(--color-accent);
+      }
+    </style>
+
+    <script src="../js/data.js"></script>
+    <script>
+      const envs = [
+        {
+          id: "daylight",
+          name: "Natural daylight",
+          icon: "☀",
+          color: "#e8efff",
+          accent: "#fff7d6",
+          shadow: "rgba(80, 100, 140, 0.4)",
+          bg: "linear-gradient(180deg, #d8e6ff 0%, #fff5d8 100%)",
+          temp: "5500K",
+          lux: "10000",
+          attr: 91,
+          shadow: "Minimal",
+          label: "Best case",
+          title: "Natural daylight",
+          recs: [
+            "Use minimal face makeup — light reads evenly",
+            "SPF 50 to prevent UV-driven pigmentation",
+            "Light brow gel + neutral lip color works best",
+          ],
+          bad: [
+            "Heavy contour can look muddy in flat daylight",
+            "Matte foundations may emphasize texture",
+          ],
+        },
+        {
+          id: "office",
+          name: "Office fluorescent",
+          icon: "🏢",
+          color: "#e8f0ff",
+          accent: "#f8f8ff",
+          shadow: "rgba(100, 120, 140, 0.5)",
+          bg: "linear-gradient(180deg, #e0e8f5 0%, #f5f7fa 100%)",
+          temp: "4000K",
+          lux: "500",
+          attr: 79,
+          shadow: "Under-eye / nasal",
+          label: "Office",
+          title: "Office fluorescent",
+          recs: [
+            "Brightening concealer under the eyes — fluorescents cast blue under-eye shadows",
+            "Avoid SPF with white cast — it turns purple under 4000K tubes",
+            "Peachy blush brightens the midface in cool light",
+          ],
+          bad: [
+            "Heavy brow makeup reads too harsh",
+            "Sculpting contour shows up as stripes under fluorescents",
+          ],
+        },
+        {
+          id: "warm",
+          name: "Warm ambient",
+          icon: "🕯",
+          color: "#fff0d4",
+          accent: "#ffd699",
+          shadow: "rgba(140, 90, 40, 0.5)",
+          bg: "linear-gradient(180deg, #ffe5b8 0%, #fff0d4 100%)",
+          temp: "2700K",
+          lux: "200",
+          attr: 86,
+          shadow: "Soft, flattering",
+          label: "Social / evening",
+          title: "Warm ambient",
+          recs: [
+            "Bronze or peach highlighter amplifies the warmth",
+            "Matte bronzer in the hollows creates soft contour",
+            "Warm lip tones (terracotta, rose) read beautifully",
+          ],
+          bad: [
+            "Cool-toned contour can look gray",
+            "Heavy black eyeliner may appear harsh",
+          ],
+        },
+        {
+          id: "harsh",
+          name: "Harsh camera flash",
+          icon: "📸",
+          color: "#ffffff",
+          accent: "#ffe0e0",
+          shadow: "rgba(0, 0, 0, 0.6)",
+          bg: "linear-gradient(180deg, #fafafa 0%, #f5e8e8 100%)",
+          temp: "6000K",
+          lux: "Flash",
+          attr: 68,
+          shadow: "Severe — under-eye + nose",
+          label: "Photos / events",
+          title: "Harsh camera flash",
+          recs: [
+            "Use a luminous primer — flash amplifies flat skin",
+            "Setting powder on T-zone to control reflection",
+            "Mascara on lower lashes to define eyes against brightness",
+          ],
+          bad: [
+            "Powder-heavy makeup reads ashy",
+            "Lip gloss creates distracting hotspots",
+          ],
+        },
+        {
+          id: "golden",
+          name: "Golden hour",
+          icon: "🌅",
+          color: "#ffe4a8",
+          accent: "#ffb868",
+          shadow: "rgba(180, 100, 40, 0.5)",
+          bg: "linear-gradient(180deg, #ffd28b 0%, #ffe9b8 100%)",
+          temp: "3200K",
+          lux: "25000",
+          attr: 94,
+          shadow: "Diffused",
+          label: "Best case",
+          title: "Golden hour",
+          recs: [
+            "No makeup needed — golden hour is your friend",
+            "SPF + light moisturizer only",
+            "Soft pink lip balm enhances the warmth",
+          ],
+          bad: [
+            "Cool-toned products clash with golden light",
+            "Heavy coverage looks mask-like",
+          ],
+        },
+        {
+          id: "blue",
+          name: "Blue screen / monitor",
+          icon: "💻",
+          color: "#d8e0ff",
+          accent: "#a8c0ff",
+          shadow: "rgba(20, 40, 80, 0.5)",
+          bg: "linear-gradient(180deg, #b8c8f0 0%, #d0d8f8 100%)",
+          temp: "6500K",
+          lux: "300",
+          attr: 72,
+          shadow: "Under-eye / cheek",
+          label: "Zoom / calls",
+          title: "Blue screen light",
+          recs: [
+            "Ring light or warm bias light at ~2700K to offset blue",
+            "Brightening concealer — blue light exaggerates fatigue",
+            "Slight bronzer to add warmth back to the face",
+          ],
+          bad: ["Cool-toned products disappear", "Bare skin looks washed out"],
+        },
+        {
+          id: "backlight",
+          name: "Backlit",
+          icon: "🌇",
+          color: "#f8e8c8",
+          accent: "#ffe8a8",
+          shadow: "rgba(40, 30, 20, 0.8)",
+          bg: "linear-gradient(180deg, #fff0a8 0%, #604030 100%)",
+          temp: "Variable",
+          lux: "High",
+          attr: 62,
+          shadow: "Total face shadow",
+          label: "Edge case",
+          title: "Backlit environment",
+          recs: [
+            "Add a subtle reflector (white card, light shirt) to bounce light onto face",
+            "Avoid heavy makeup — your face will be in shadow",
+            "Strategic earring/glass frames catch the backlight as a halo",
+          ],
+          bad: [
+            "Light-reflecting highlight disappears",
+            "All skincare work invisible",
+          ],
+        },
+        {
+          id: "ring",
+          name: "Ring light",
+          icon: "⭕",
+          color: "#fff5e8",
+          accent: "#fff8f0",
+          shadow: "rgba(0, 0, 0, 0.15)",
+          bg: "radial-gradient(circle, #fff8f0 30%, #f0e8e0 100%)",
+          temp: "5000K",
+          lux: "5000",
+          attr: 88,
+          shadow: "Halo behind head, soft face",
+          label: "Content creators",
+          title: "Ring light",
+          recs: [
+            "Subtle highlight on cheekbone catches the ring reflection beautifully",
+            "Defined lashes create on-camera sparkle",
+            "Matte lips avoid distracting shine",
+          ],
+          bad: [
+            "Glossy products create hot spots",
+            "Heavy contour becomes overly dramatic",
+          ],
+        },
+      ];
+
+      let activeEnv = envs[0];
+
+      // Build tiles
+      const grid = document.getElementById("lightingGrid");
+      envs.forEach((env) => {
+        const tile = document.createElement("div");
+        tile.className =
+          "lighting-tile light-tile" +
+          (env.id === activeEnv.id ? " active" : "");
+        tile.dataset.id = env.id;
+        tile.style.background = env.bg;
+        tile.innerHTML = `
+    <div style="font-size:2.5rem;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3))">${env.icon}</div>
+    <div class="lighting-tile-label">${env.name}</div>
+  `;
+        tile.addEventListener("click", () => setActive(env.id));
+        grid.appendChild(tile);
+      });
+
+      function setActive(id) {
+        activeEnv = envs.find((e) => e.id === id);
+        document
+          .querySelectorAll(".light-tile")
+          .forEach((t) => t.classList.toggle("active", t.dataset.id === id));
+        render();
+      }
+
+      function render() {
+        // Stage background
+        const stage = document.getElementById("previewStage");
+        stage.style.background = activeEnv.bg;
+        stage.style.transition = "background 0.6s ease";
+
+        // Face canvas
+        const faceCanvas = document.getElementById("faceCanvas");
+        faceCanvas.innerHTML = `
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column">
+      <div style="font-size:14rem;line-height:1;filter:drop-shadow(8px 12px 24px ${activeEnv.shadow});transition:filter 0.6s ease">
+        👤
+      </div>
+    </div>
+  `;
+
+        // Update labels
+        document.getElementById(
+          "lightingNameBadge"
+        ).innerHTML = `<strong style="color:var(--color-accent)">${activeEnv.name}</strong>`;
+        document.getElementById("tempDisplay").textContent = activeEnv.temp;
+        document.getElementById("luxDisplay").textContent = activeEnv.lux;
+        document.getElementById("envLabel").textContent = activeEnv.label;
+        document.getElementById("envTitle").textContent = activeEnv.title;
+        document.getElementById(
+          "attrScore"
+        ).innerHTML = `<strong style="color:${
+          activeEnv.attr > 85
+            ? "var(--color-success)"
+            : activeEnv.attr > 75
+            ? "var(--color-accent)"
+            : "var(--color-warning)"
+        }">${activeEnv.attr}%</strong>`;
+        document.getElementById(
+          "shadowScore"
+        ).innerHTML = `<strong>${activeEnv.shadow}</strong>`;
+
+        // Recs
+        const recList = document.getElementById("recList");
+        recList.innerHTML = "";
+        activeEnv.recs.forEach((r) => {
+          const li = document.createElement("li");
+          li.style.cssText =
+            "padding:8px 0;font-size:0.9rem;display:flex;gap:12px;border-bottom:1px solid var(--color-border)";
+          li.innerHTML = `<span style="color:var(--color-success);flex-shrink:0">✓</span><span class="text-muted">${r}</span>`;
+          recList.appendChild(li);
+        });
+
+        const badList = document.getElementById("badList");
+        badList.innerHTML = "";
+        activeEnv.bad.forEach((r) => {
+          const li = document.createElement("li");
+          li.style.cssText =
+            "padding:8px 0;font-size:0.9rem;display:flex;gap:12px;border-bottom:1px solid var(--color-border)";
+          li.innerHTML = `<span style="color:var(--color-danger);flex-shrink:0">✗</span><span class="text-muted">${r}</span>`;
+          badList.appendChild(li);
+        });
+
+        document.getElementById("recEnvName").textContent = activeEnv.name;
+        document.getElementById("recEnvName2").textContent = activeEnv.name;
+      }
+
+      render();
+    </script>
+  </body>
+</html>

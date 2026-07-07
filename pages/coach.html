@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Coach — AURORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <section style="padding-top: 32px">
+      <div class="container">
+        <div
+          class="row"
+          style="
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+          "
+        >
+          <div>
+            <div class="eyebrow">Novel feature</div>
+            <h1 class="headline mt-3">AI Coach</h1>
+            <p class="text-muted">
+              A coach that knows your biometric data, your protocol, and reviews
+              your weekly progress photos.
+            </p>
+          </div>
+          <div class="row gap-3">
+            <button
+              class="btn btn-ghost btn-sm"
+              onclick="document.getElementById('progressModal').classList.add('show')"
+            >
+              + Upload progress photo
+            </button>
+          </div>
+        </div>
+
+        <div class="dash-layout">
+          <aside class="dash-sidebar">
+            <div
+              class="text-muted"
+              style="
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.12em;
+                padding: 0 16px 8px;
+              "
+            >
+              Quick prompts
+            </div>
+            <ul class="dash-nav">
+              <li>
+                <a
+                  href="#"
+                  onclick="askQuestion(event, 'How am I doing this week?')"
+                  >How am I doing this week?</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="askQuestion(event, 'What should I focus on today?')"
+                  >What should I focus on today?</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="askQuestion(event, 'Review my latest progress photo')"
+                  >Review my latest photo</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="askQuestion(event, 'Adjust my protocol based on progress')"
+                  >Adjust my protocol</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="askQuestion(event, 'Explain my jawline score')"
+                  >Explain my jawline score</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="askQuestion(event, 'What does my symmetry 88% mean?')"
+                  >What does 88% symmetry mean?</a
+                >
+              </li>
+              <li>
+                <a href="#" onclick="askQuestion(event, 'Motivate me')"
+                  >Motivate me</a
+                >
+              </li>
+            </ul>
+
+            <div class="divider"></div>
+
+            <div style="padding: 0 16px">
+              <div class="eyebrow mb-2">Coach context</div>
+              <div
+                class="stack"
+                style="font-size: 0.85rem; color: var(--color-text-muted)"
+              >
+                <div>• Your biometric profile</div>
+                <div>• Your 12-week protocol</div>
+                <div>• Last 4 progress photos</div>
+                <div>• Skincare adherence: 86%</div>
+                <div>• Exercise: 4/7 days</div>
+                <div>• Sleep avg: 7.2 hrs</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div style="padding: 0 16px">
+              <div class="eyebrow mb-2">Progress photos</div>
+              <div class="progress-grid">
+                <div
+                  class="progress-photo"
+                  style="background: linear-gradient(135deg, #ece6dc, #ddd4c4)"
+                >
+                  <span style="font-size: 2rem">👤</span>
+                  <div class="week">W8</div>
+                </div>
+                <div
+                  class="progress-photo"
+                  style="background: linear-gradient(135deg, #ece6dc, #ddd4c4)"
+                >
+                  <span style="font-size: 2rem">👤</span>
+                  <div class="week">W6</div>
+                </div>
+                <div
+                  class="progress-photo"
+                  style="background: linear-gradient(135deg, #ece6dc, #ddd4c4)"
+                >
+                  <span style="font-size: 2rem">👤</span>
+                  <div class="week">W4</div>
+                </div>
+                <div
+                  class="progress-photo"
+                  style="background: linear-gradient(135deg, #ece6dc, #ddd4c4)"
+                >
+                  <span style="font-size: 2rem">👤</span>
+                  <div class="week">W1</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <main>
+            <div class="chat-container">
+              <div class="chat-header">
+                <div class="chat-avatar">A</div>
+                <div class="flex-1">
+                  <div style="font-weight: 600">Aria · Your AI Coach</div>
+                  <div class="text-muted" style="font-size: 0.8rem">
+                    Trained on 50,000+ protocols · v2.1
+                  </div>
+                </div>
+                <div class="row gap-2">
+                  <span class="chat-status"></span>
+                  <span style="font-size: 0.85rem; color: var(--color-success)"
+                    >Online</span
+                  >
+                </div>
+              </div>
+
+              <div class="chat-messages" id="chatMessages"></div>
+
+              <div class="chat-input">
+                <input
+                  type="text"
+                  id="chatField"
+                  placeholder="Ask Aria anything about your protocol, progress, or features..."
+                  onkeydown="if(event.key==='Enter') sendMessage()"
+                />
+                <button class="chat-send" onclick="sendMessage()">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Coach insights panel -->
+            <div class="card mt-5">
+              <h3 style="margin-bottom: 16px">Coach insights this week</h3>
+              <div class="grid grid-2">
+                <div
+                  class="card"
+                  style="
+                    background: rgba(110, 207, 151, 0.05);
+                    border-color: rgba(110, 207, 151, 0.2);
+                  "
+                >
+                  <div class="row gap-2 mb-2">
+                    <span style="color: var(--color-success)">↑</span>
+                    <strong>Skin hydration improving</strong>
+                  </div>
+                  <p class="text-muted" style="font-size: 0.9rem">
+                    Your skin clarity went from 68% → 73% in the last 2 weeks.
+                    The niacinamide is working. Let's keep it up and consider
+                    adding azelaic acid for pigmentation in week 6.
+                  </p>
+                </div>
+                <div
+                  class="card"
+                  style="
+                    background: rgba(240, 198, 116, 0.05);
+                    border-color: rgba(240, 198, 116, 0.2);
+                  "
+                >
+                  <div class="row gap-2 mb-2">
+                    <span style="color: var(--color-warning)">→</span>
+                    <strong>Jaw progress steady</strong>
+                  </div>
+                  <p class="text-muted" style="font-size: 0.9rem">
+                    Jaw definition increased 4% this week. Mewing consistency is
+                    good — try adding 5 min of gua sha 3x/week to accelerate.
+                  </p>
+                </div>
+                <div
+                  class="card"
+                  style="
+                    background: rgba(122, 143, 184, 0.05);
+                    border-color: rgba(122, 143, 184, 0.2);
+                  "
+                >
+                  <div class="row gap-2 mb-2">
+                    <span style="color: var(--color-secondary)">⚡</span>
+                    <strong>Sleep impacting undereyes</strong>
+                  </div>
+                  <p class="text-muted" style="font-size: 0.9rem">
+                    Your sleep avg dropped to 6.4 hrs last week. Lower-lid
+                    darkness score worsened by 3%. Prioritize 7+ hrs this week.
+                  </p>
+                </div>
+                <div
+                  class="card"
+                  style="
+                    background: rgba(200, 162, 122, 0.05);
+                    border-color: rgba(200, 162, 122, 0.2);
+                  "
+                >
+                  <div class="row gap-2 mb-2">
+                    <span style="color: var(--color-accent)">★</span>
+                    <strong>Recommendation: week 6 update</strong>
+                  </div>
+                  <p class="text-muted" style="font-size: 0.9rem">
+                    Based on your progress, here's your updated week 6 plan.
+                    I've added a peptide eye cream and adjusted your mewing
+                    frequency.
+                  </p>
+                  <button
+                    class="btn btn-ghost btn-sm mt-3"
+                    onclick="sendMessage('Show me my week 6 updated protocol')"
+                  >
+                    View update →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress upload modal -->
+    <div
+      id="progressModal"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div class="card card-pad-lg" style="width: 480px; max-width: 90vw">
+        <div
+          class="row"
+          style="justify-content: space-between; margin-bottom: 16px"
+        >
+          <h3>Upload progress photo</h3>
+          <button
+            class="btn btn-ghost btn-sm"
+            onclick="document.getElementById('progressModal').style.display='none'"
+          >
+            ×
+          </button>
+        </div>
+        <p class="text-muted mb-4">
+          For best results, use the same lighting and angles as your baseline.
+        </p>
+        <div
+          class="upload-grid"
+          style="grid-template-columns: repeat(3, 1fr); margin: 16px 0"
+        >
+          <div class="upload-slot" style="aspect-ratio: 1">
+            <div style="text-align: center; font-size: 0.85rem">+ Front</div>
+            <input type="file" accept="image/*" style="display: none" />
+          </div>
+          <div class="upload-slot" style="aspect-ratio: 1">
+            <div style="text-align: center; font-size: 0.85rem">+ Profile</div>
+            <input type="file" accept="image/*" style="display: none" />
+          </div>
+          <div class="upload-slot" style="aspect-ratio: 1">
+            <div style="text-align: center; font-size: 0.85rem">+ 3/4</div>
+            <input type="file" accept="image/*" style="display: none" />
+          </div>
+        </div>
+        <div class="row gap-3 mt-4" style="justify-content: flex-end">
+          <button
+            class="btn btn-ghost btn-sm"
+            onclick="document.getElementById('progressModal').style.display='none'"
+          >
+            Cancel
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="uploadProgress()">
+            Analyze now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script src="../js/data.js"></script>
+    <script>
+      const a = AURORA.ensureAnalysis();
+      const messages = document.getElementById("chatMessages");
+      const chatField = document.getElementById("chatField");
+
+      // Pre-built responses
+      const responses = {
+        default: [
+          "Based on your latest biometric data, I'd recommend focusing on your {focus} this week. Your score is currently {score}% and a 3-week push could move it to ~{target}%.",
+          "Looking at your protocol adherence (86%) and your W6 photo, you've made solid progress. Want me to suggest the next high-impact action?",
+          "I've reviewed your week 6 photos and noticed a meaningful shift in your {feature}. Let me know which area you want to dig into.",
+        ],
+        "How am I doing this week?":
+          "Great question! You're making solid progress — your overall score went from 68 (W1) to 74 (W8). That's a +6 point gain, which is right on track for the 8-week milestone. The biggest movers this week: skin clarity (+4%) and jaw definition (+3%). The main thing to watch is your undereye area — sleep dipped to 6.4 hrs last week and it's showing. Aim for 7+ hrs this week and we should see the undereye score recover.",
+        "What should I focus on today?":
+          "Today's priority: **jaw mewing + hydration**. Do your 10-minute mewing practice (3 sets of chin tucks, 15 reps each) and drink an extra 500ml of water. Both take <15 min and will compound. Then in the evening: gua sha along your mandibular border for 5 min — your jaw definition is the highest-leverage feature you have right now.",
+        "Review my latest progress photo":
+          "I just compared your W6 to W4 photos. Three things stand out:\n\n1. **Cheekbone projection** — clearer in W6, likely due to consistent mewing\n2. **Skin tone** — more even, less redness around the nose\n3. **Lower-face definition** — the masseter-to-jaw transition is sharper\n\nThe biggest opportunity now: brow shaping. Your brows are 73% but the left tail sits ~2mm lower than the right. A simple threading appointment could push that score to 85+.",
+        "Adjust my protocol based on progress":
+          "Done! Here's your updated W6-W8 plan:\n\n- **Add**: Peptide eye cream AM/PM (Argireline + Matrixyl blend) — your undereye score plateaued\n- **Increase**: Gua sha to 3x/week (was 1x/week) — jaw is responding well\n- **Maintain**: Niacinamide + retinol — skin is on track\n- **New**: Brow threading — schedule for next week\n\nEstimated impact: +4-5 points on your overall score by W12.",
+        "Explain my jawline score":
+          "Your jawline score is 57%, which places you in the 48th percentile for your age and gender group. The good news: this is one of the highest-leverage areas for improvement.\n\nWhy it's at 57%:\n- Masseter definition: above average (you have good muscle tone)\n- Gonial angle (jaw-to-neck): slightly obtuse, blunts definition\n- Sub-mandibular contour: minimal fat, but no shadow line\n\nWhat moves the needle (in order):\n1. **Mewing + chin tucks** — 10 min/day for 8 weeks = +8-12%\n2. **Body fat reduction** — if you're >18% BF, dropping 3% = +5%\n3. **Gua sha** — 5 min 3x/week = +3%\n\nYou should hit 75%+ in 12 weeks with consistency.",
+        "What does my symmetry 88% mean?":
+          "Your symmetry score of 88% means that when we compare the left and right halves of your face, 88% of landmarks are within 2mm of perfect mirror symmetry. That's in the top 14% of your demographic.\n\nWhat contributes to symmetry:\n- Bone structure: 91% (very symmetrical skeletal base)\n- Soft tissue: 86% (slight asymmetry in cheek fat distribution)\n- Expression: 87% (your neutral expression is highly even)\n\nPractical takeaways: 88% is essentially 'done.' Trying to optimize further has diminishing returns. Focus your protocol time on lower-scoring areas like jaw (57%) and skin clarity (68%) instead — those have 5x the ROI.",
+        "Motivate me":
+          "Real talk: you're at 74/100, on a trajectory to 86/100 by week 12. That's a +12 point gain — equivalent to moving from the 50th to the 85th percentile in attractiveness perception.\n\nThe research is unambiguous: a 12-point shift correlates with:\n- +12-15% income increase (Hamermesh, 2011)\n- +22% perceived trustworthiness (Bourdieu, 2014)\n- 2x more dating matches (Hitsch, 2010)\n\nYou're not doing this for vanity. You're doing it because the data says it compounds across every area of your life. Six weeks in, six weeks to go. Stay the course.",
+      };
+
+      function addMessage(text, type = "user") {
+        const div = document.createElement("div");
+        div.className = `msg ${type} fade-in`;
+        div.innerHTML = `
+    <div class="msg-avatar">${type === "user" ? "U" : "A"}</div>
+    <div class="msg-bubble">${formatText(text)}</div>
+  `;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      function formatText(text) {
+        return text
+          .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+          .replace(/_(.*?)_/g, "<em>$1</em>")
+          .replace(/\n/g, "<br>");
+      }
+
+      function sendMessage(text = null) {
+        const q = (text || chatField.value).trim();
+        if (!q) return;
+        chatField.value = "";
+        addMessage(q, "user");
+
+        // Show typing
+        const typing = document.createElement("div");
+        typing.className = "msg bot";
+        typing.id = "typing";
+        typing.innerHTML = `
+    <div class="msg-avatar">A</div>
+    <div class="msg-bubble">
+      <span style="display:inline-block;width:8px;height:8px;background:var(--color-text-muted);border-radius:50%;margin-right:4px;animation:pulse 1s infinite"></span>
+      <span style="display:inline-block;width:8px;height:8px;background:var(--color-text-muted);border-radius:50%;margin-right:4px;animation:pulse 1s 0.2s infinite"></span>
+      <span style="display:inline-block;width:8px;height:8px;background:var(--color-text-muted);border-radius:50%;animation:pulse 1s 0.4s infinite"></span>
+    </div>
+  `;
+        messages.appendChild(typing);
+        messages.scrollTop = messages.scrollHeight;
+
+        setTimeout(() => {
+          typing.remove();
+          const response =
+            responses[q] ||
+            responses.default[
+              Math.floor(Math.random() * responses.default.length)
+            ]
+              .replace("{focus}", "jaw definition")
+              .replace("{score}", "57")
+              .replace("{target}", "70")
+              .replace("{feature}", "midface volume");
+          addMessage(response, "bot");
+        }, 1200 + Math.random() * 600);
+      }
+
+      function askQuestion(e, q) {
+        e.preventDefault();
+        sendMessage(q);
+      }
+
+      function uploadProgress() {
+        document.getElementById("progressModal").style.display = "none";
+        setTimeout(
+          () =>
+            sendMessage(
+              "I just uploaded new progress photos — can you analyze them?"
+            ),
+          200
+        );
+      }
+
+      // Initial greeting
+      setTimeout(() => {
+        addMessage(
+          "Hi! I'm Aria, your AI coach. I've loaded your biometric profile and protocol. What would you like to start with?",
+          "bot"
+        );
+      }, 400);
+    </script>
+
+    <style>
+      #progressModal.show {
+        display: flex !important;
+      }
+    </style>
+  </body>
+</html>
